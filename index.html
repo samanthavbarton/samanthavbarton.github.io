@@ -73,5 +73,104 @@
 </section>
 
 </div>
+  
+<section id="mental-health-narrative-mapper" style="max-width: 1000px; margin: 80px auto; padding: 30px 20px;">
+
+  <h2>Mental-Health Narrative Mapper</h2>
+
+  <p><strong>Independent Computational Research Project | 2026</strong></p>
+
+  <p>
+    An exploratory research project examining how computational text analysis
+    can identify patterns in online mental-health discussions. The project
+    investigates the strengths and limitations of using machine learning
+    techniques to group language and explore patterns in digital communities.
+  </p>
+
+  <h3>Research Objective</h3>
+
+  <p>
+    Explore whether computational clustering can reveal meaningful patterns
+    in how people discuss mental health online, while examining how algorithm
+    choices and text representation influence the results.
+  </p>
+
+  <h3>Dataset and Methodology</h3>
+
+  <ul>
+    <li>3,360 historical Reddit posts from the r/mentalhealth community.</li>
+    <li>Dataset period: January through April 2018.</li>
+    <li>Text representation using 256 precomputed TF-IDF features.</li>
+    <li>KMeans clustering to explore patterns in the text.</li>
+    <li>Statistical comparisons and alternative clustering experiments.</li>
+    <li>Feature ablation to test the sensitivity of clustering results.</li>
+  </ul>
+
+  <h3>Initial Clustering Results</h3>
+
+  <p>
+    The initial KMeans model produced two clusters. However, its silhouette
+    score of 0.0538 indicated weak separation between groups.
+  </p>
+
+  <img
+    src="research_summary.png"
+    alt="Summary of initial mental-health narrative clustering results"
+    style="width: 100%; height: auto; margin: 20px 0;"
+  />
+
+  <h3>Testing Model Robustness</h3>
+
+  <p>
+    I tested whether the original clustering remained consistent when
+    changing the text representation, clustering algorithm, and selected
+    features. The low Adjusted Rand Index scores showed that alternative
+    experiments produced substantially different groupings.
+  </p>
+
+  <img
+    src="robustness_summary.png"
+    alt="Comparison of clustering agreement across robustness experiments"
+    style="width: 100%; height: auto; margin: 20px 0;"
+  />
+
+  <h3>Key Findings</h3>
+
+  <ul>
+    <li>
+      The original clustering was reproducible under the same settings.
+    </li>
+    <li>
+      Alternative methods and feature selection produced substantially
+      different cluster assignments.
+    </li>
+    <li>
+      The original clusters had weak separation and should not be treated
+      as established narrative categories.
+    </li>
+  </ul>
+
+  <h3>Limitations and Next Steps</h3>
+
+  <p>
+    This project uses one subreddit and a limited historical dataset.
+    TF-IDF captures patterns in word usage rather than deeper meaning
+    or context. The results are exploratory and cannot be generalized
+    to all online mental-health communities.
+  </p>
+
+  <p>
+    Future work could explore alternative text representations, qualitative
+    narrative analysis, and more robust approaches to identifying patterns
+    in online communication.
+  </p>
+
+  <p>
+    <strong>Research focus:</strong> Computational text analysis,
+    online communities, algorithmic influence, and digital communication.
+  </p>
+
+</section>
+
 </body>
 </html>
