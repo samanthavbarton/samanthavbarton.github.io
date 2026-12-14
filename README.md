@@ -34,11 +34,13 @@ The project investigates whether computational methods can identify recurring pa
 **Research materials:** See `RESEARCH_LOG.md` and the accompanying Python scripts.
 
 ### Reply-Incentive Simulator
-*Interactive Research Prototype | In Development*
+*Interactive Research Prototype | Working Prototype*
 
-An interactive simulation exploring how different engagement incentives can influence the visibility of content in a ranked online discussion environment.
+An interactive research prototype exploring how different platform ranking objectives influence which contributions receive prominent positions in an online discussion.
 
-The prototype uses synthetic content and adjustable ranking objectives to examine how platform design choices may shape which contributions become more visible.
+Using five synthetic discussion posts, the simulator compares engagement-driven, attention-driven, and constructive-dialogue ranking approaches to examine how different scoring priorities affect which contributions receive prominent positions.
+
+**Research documentation:** See `REPLY_SIMULATOR_RESEARCH_LOG.md` for the experimental design, scoring assumptions, preliminary results, and limitations.
 
 ## Technical Skills
 
