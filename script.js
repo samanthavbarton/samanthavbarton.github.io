@@ -248,4 +248,80 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+/* --------------------------------
+   Formula Racing photo carousel
+-------------------------------- */
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    const gallery = document.querySelector(".racing-gallery");
+
+    if (!gallery) return;
+
+    const slides = gallery.querySelectorAll(".racing-slide");
+    const dots = gallery.querySelectorAll(".racing-dot");
+    const prevButton = gallery.querySelector(".racing-prev");
+    const nextButton = gallery.querySelector(".racing-next");
+    const counter = document.getElementById("racing-counter");
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+            slide.setAttribute("aria-hidden", i !== currentSlide);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentSlide);
+            dot.setAttribute("aria-pressed", i === currentSlide);
+        });
+
+        counter.textContent =
+            String(currentSlide + 1).padStart(2, "0") +
+            " / " +
+            String(slides.length).padStart(2, "0");
+    }
+
+    /* Previous photograph */
+
+    prevButton.addEventListener("click", function () {
+        showSlide(currentSlide - 1);
+    });
+
+    /* Next photograph */
+
+    nextButton.addEventListener("click", function () {
+        showSlide(currentSlide + 1);
+    });
+
+    /* Clickable navigation dots */
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", function () {
+            showSlide(index);
+        });
+    });
+
+    /* Keyboard navigation */
+
+    gallery.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            showSlide(currentSlide - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            showSlide(currentSlide + 1);
+        }
+    });
+
+    /* Initialize carousel */
+
+    showSlide(0);
+
+});
