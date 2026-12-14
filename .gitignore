@@ -1,0 +1,20 @@
+
+# Secrets and environment settings
+.env
+.env.*
+
+# Python virtual environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Raw and intermediate research data
+posts.csv
+analyzed_posts.csv
+*_features_tfidf_*.csv
+*_assignments.csv
+*_comparison.csv
+*_results.csv
+post_length_analysis.csv
+normalized_cluster_comparison.csv
+narrative_clusters_local.csv
