@@ -325,3 +325,45 @@ document.addEventListener("DOMContentLoaded", function () {
     showSlide(0);
 
 });
+
+// --------------------------------
+// Name typewriter animation
+// --------------------------------
+
+(function () {
+    const nameElement = document.getElementById("animated-name");
+
+    if (!nameElement) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    const fullName = nameElement.textContent.trim();
+    const typingSpeed = 165;
+
+    let letterIndex = 0;
+
+    nameElement.setAttribute("aria-label", fullName);
+    nameElement.style.minHeight = nameElement.offsetHeight + "px";
+    nameElement.textContent = "";
+    nameElement.classList.add("is-typing");
+
+    function typeName() {
+        if (letterIndex < fullName.length) {
+            nameElement.textContent += fullName.charAt(letterIndex);
+            letterIndex++;
+
+            setTimeout(typeName, typingSpeed);
+        } else {
+            setTimeout(function () {
+                nameElement.classList.remove("is-typing");
+                nameElement.style.minHeight = "";
+            }, 400);
+        }
+    }
+
+    setTimeout(typeName, 200);
+})();
