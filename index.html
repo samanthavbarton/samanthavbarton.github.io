@@ -11,6 +11,20 @@
 <div class="container">
 
 <header class="header" id="about">
+
+<!-- Night mode toggle -->
+
+<button class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Enable night mode"
+        aria-pressed="false">
+
+  <span id="theme-icon" aria-hidden="true">☾</span>
+  <span id="theme-label">Night mode</span>
+
+</button>
+
   <h1 id="animated-name">Samantha Barton</h1>
   <p class="affiliation"></p>
 
@@ -51,13 +65,283 @@
   <a href="#ai-transparency">AI Transparency</a>
 </nav>
 
+<!-- Research Constellation -->
+
+<section class="research-constellation" id="research-constellation">
+
+  <p class="constellation-eyebrow">
+    Exploring the intersections
+  </p>
+
+  <h2>Research Constellation</h2>
+
+  <p class="constellation-intro">
+    An interactive map of my research interests and the connections
+    between technology, communication, and human experiences.
+    Select a research interest to explore its connections.
+  </p>
+
+  <div class="constellation-layout">
+
+    <div class="constellation-visual">
+
+      <svg class="constellation-svg"
+           viewBox="0 0 500 500"
+           aria-label="Interactive map of research interests">
+
+        <!-- Orbital ring -->
+
+        <circle class="constellation-orbit"
+                cx="250" cy="250" r="170" />
+
+        <!-- Connecting lines -->
+
+        <g class="constellation-connections">
+
+          <line data-nodes="algorithmic"
+                x1="250" y1="250" x2="250" y2="80" />
+
+          <line data-nodes="human-ai"
+                x1="250" y1="250" x2="397" y2="165" />
+
+          <line data-nodes="sensemaking"
+                x1="250" y1="250" x2="397" y2="335" />
+
+          <line data-nodes="dialogue"
+                x1="250" y1="250" x2="250" y2="420" />
+
+          <line data-nodes="identity"
+                x1="250" y1="250" x2="103" y2="335" />
+
+          <line data-nodes="accessibility"
+                x1="250" y1="250" x2="103" y2="165" />
+
+          <line data-nodes="algorithmic human-ai"
+                x1="250" y1="80" x2="397" y2="165" />
+
+          <line data-nodes="human-ai sensemaking"
+                x1="397" y1="165" x2="397" y2="335" />
+
+          <line data-nodes="sensemaking dialogue"
+                x1="397" y1="335" x2="250" y2="420" />
+
+          <line data-nodes="dialogue identity"
+                x1="250" y1="420" x2="103" y2="335" />
+
+          <line data-nodes="identity accessibility"
+                x1="103" y1="335" x2="103" y2="165" />
+
+          <line data-nodes="accessibility algorithmic"
+                x1="103" y1="165" x2="250" y2="80" />
+
+          <line data-nodes="algorithmic dialogue"
+                x1="250" y1="80" x2="250" y2="420" />
+
+          <line data-nodes="human-ai identity"
+                x1="397" y1="165" x2="103" y2="335" />
+
+          <line data-nodes="sensemaking accessibility"
+                x1="397" y1="335" x2="103" y2="165" />
+
+        </g>
+
+        <!-- Central research theme -->
+
+        <g class="constellation-center">
+
+          <circle class="center-ring"
+                  cx="250" cy="250" r="76" />
+
+          <circle class="center-circle"
+                  cx="250" cy="250" r="67" />
+
+          <text x="250" y="244" text-anchor="middle">
+            Human
+          </text>
+
+          <text x="250" y="265" text-anchor="middle">
+            Experiences
+          </text>
+
+        </g>
+
+        <!-- Algorithmic Systems -->
+
+        <g class="constellation-node node-teal"
+           data-topic="algorithmic"
+           role="button"
+           tabindex="0"
+           aria-label="Algorithmic Systems"
+           aria-pressed="false">
+
+          <circle cx="250" cy="80" r="59" />
+
+          <text x="250" y="76" text-anchor="middle">
+            Algorithmic
+          </text>
+
+          <text x="250" y="93" text-anchor="middle">
+            Systems
+          </text>
+
+        </g>
+
+        <!-- Human-AI Interaction -->
+
+        <g class="constellation-node node-blue"
+           data-topic="human-ai"
+           role="button"
+           tabindex="0"
+           aria-label="Human-AI Interaction"
+           aria-pressed="false">
+
+          <circle cx="397" cy="165" r="59" />
+
+          <text x="397" y="161" text-anchor="middle">
+            Human-AI
+          </text>
+
+          <text x="397" y="178" text-anchor="middle">
+            Interaction
+          </text>
+
+        </g>
+
+        <!-- Information and Sensemaking -->
+
+        <g class="constellation-node node-lavender"
+           data-topic="sensemaking"
+           role="button"
+           tabindex="0"
+           aria-label="Information and Sensemaking"
+           aria-pressed="false">
+
+          <circle cx="397" cy="335" r="59" />
+
+          <text x="397" y="331" text-anchor="middle">
+            Information &amp;
+          </text>
+
+          <text x="397" y="348" text-anchor="middle">
+            Sensemaking
+          </text>
+
+        </g>
+
+        <!-- Constructive Dialogue -->
+
+        <g class="constellation-node node-teal"
+           data-topic="dialogue"
+           role="button"
+           tabindex="0"
+           aria-label="Constructive Dialogue"
+           aria-pressed="false">
+
+          <circle cx="250" cy="420" r="59" />
+
+          <text x="250" y="416" text-anchor="middle">
+            Constructive
+          </text>
+
+          <text x="250" y="433" text-anchor="middle">
+            Dialogue
+          </text>
+
+        </g>
+
+        <!-- Identity and Narratives -->
+
+        <g class="constellation-node node-lavender"
+           data-topic="identity"
+           role="button"
+           tabindex="0"
+           aria-label="Identity and Narratives"
+           aria-pressed="false">
+
+          <circle cx="103" cy="335" r="59" />
+
+          <text x="103" y="331" text-anchor="middle">
+            Identity &amp;
+          </text>
+
+          <text x="103" y="348" text-anchor="middle">
+            Narratives
+          </text>
+
+        </g>
+
+        <!-- Neurodiversity and Accessibility -->
+
+        <g class="constellation-node node-blue"
+           data-topic="accessibility"
+           role="button"
+           tabindex="0"
+           aria-label="Neurodiversity and Accessibility"
+           aria-pressed="false">
+
+          <circle cx="103" cy="165" r="59" />
+
+          <text x="103" y="161" text-anchor="middle">
+            Neurodiversity
+          </text>
+
+          <text x="103" y="178" text-anchor="middle">
+            &amp; Accessibility
+          </text>
+
+        </g>
+
+      </svg>
+
+    </div>
+
+    <!-- Interactive information panel -->
+
+    <div class="constellation-detail" aria-live="polite">
+
+      <p class="constellation-detail-label"
+         id="constellation-label">
+        Central research theme
+      </p>
+
+      <h3 id="constellation-title">
+        Human Experiences
+      </h3>
+
+      <p id="constellation-description">
+        How do digital technologies shape the ways people
+        communicate, understand themselves, and make sense
+        of the world around them?
+      </p>
+
+      <div id="constellation-projects"></div>
+
+      <button type="button"
+              id="constellation-reset"
+              class="constellation-reset"
+              hidden>
+        Reset constellation
+      </button>
+
+    </div>
+
+  </div>
+
+  <p class="constellation-note">
+    A conceptual visualization of my research interests
+    and their intersections.
+  </p>
+
+</section>
+
+
 
 <section id="research">
   <h2>Research &amp; Projects</h2>
 
 
 
-<div class="item paper">
+<div class="item paper" id="adhd-tiktok">
   <h3>The ADHD Community for Women on TikTok</h3>
   <p class="item-meta">Media &amp; cultural analysis · Trinity University, 2026</p>
 
@@ -266,15 +550,8 @@
   <h3>Trinity University Formula Racing</h3>
   <p class="item-meta">Student Organization · Marketing &amp; Electrical</p>
 
-  <p>
-    Participated in Trinity University's Formula SAE team, contributing
-    to marketing, communications, sponsorship outreach, and electrical
-    team activities. Collaborated with students across different
-    academic disciplines in a hands-on engineering environment.
-    The experience offered an opportunity to explore how technical
-    projects rely on communication, teamwork, and organizational
-    coordination.
-  </p>
+ <p>During my time on Trinity University's Formula SAE team, I worked on both the marketing and electrical teams. A large part of my marketing role involved actively seeking out new sponsors, connecting with local businesses, building relationships with industry partners, and maintaining communication with existing sponsors to support the team's development and competition goals.</p>
+<p>I also had the opportunity to explore the technical and creative side of engineering through hands-on electrical work and even got to design our car's dashboard. Being part of both teams gave me a unique perspective on how engineering, creativity, communication, and external partnerships come together to bring an ambitious project to life. It was an experience that really strengthened my interest in working across disciplines.</p>
 
   <div class="racing-gallery">
 
