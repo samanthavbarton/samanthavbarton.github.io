@@ -1442,3 +1442,88 @@ html {
         transform: none;
     }
 }
+
+/* --------------------------------
+   AI Use & Research Transparency
+-------------------------------- */
+
+.ai-transparency {
+    max-width: 850px;
+    margin: 70px auto 30px;
+    padding: 30px 20px;
+    border-top: 1px solid #c8d5d2;
+}
+
+.ai-transparency h2 {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #426f70;
+    margin-bottom: 20px;
+}
+
+.ai-transparency p {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #626b70;
+    margin-bottom: 14px;
+}
+/* Remove extra header divider */
+
+.header {
+    border-bottom: none;
+}
+
+/* --------------------------------
+   Personal portrait
+-------------------------------- */
+
+/* Disable the original placeholder */
+
+.header::after {
+    content: none;
+    display: none;
+}
+
+/* Personal photograph */
+
+.profile-portrait {
+    position: absolute;
+    top: 85px;
+    right: 0;
+    width: 215px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    box-shadow: 0 12px 35px rgba(34, 48, 70, 0.12);
+}
+
+/* Mobile portrait layout */
+
+@media (max-width: 768px) {
+    .profile-portrait {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 215px;
+        max-width: 100%;
+        height: auto;
+        margin: 30px auto 0;
+    }
+}
+/* Final header refinements */
+
+@media (min-width: 901px) {
+    .profile-portrait {
+        width: 240px;
+        top: 75px;
+    }
+
+    .header {
+        min-height: 400px;
+        padding-bottom: 25px;
+    }
+}
