@@ -4267,94 +4267,96 @@ body.night-mode #cluster-explorer {
 
 /* Sorting demonstration */
 #sorting-demo {
-    --sort-paper: #f2f6f6;
-    --sort-card: #fff;
-    --sort-text: #223840;
-    --sort-accent: #235e60;
-    --sort-line: #b9cdcd;
-    margin: 0 0 36px;
-    padding: clamp(14px, 3vw, 30px);
-    border: 1px solid var(--sort-line);
-    background: var(--sort-paper);
-    color: var(--sort-text);
+    --sort-accent: #20595d;
+    --sort-line: #acaac1;
+    color: #223840;
     font: 1rem/1.55 var(--sans);
+    margin: 0 0 3rem;
     overflow-wrap: anywhere;
+    container-type: inline-size;
 }
 body.night-mode #sorting-demo {
-    --sort-paper: #182b34;
-    --sort-card: #243b46;
-    --sort-text: #effafa;
     --sort-accent: #a4e3da;
     --sort-line: #597a83;
-}
-#sorting-demo .sort-kicker {
-    color: var(--sort-accent);
-    text-transform: uppercase;
-    font-size: .78rem;
-    letter-spacing: .12em;
+    color: #effafa;
 }
 #mental-health-narrative-mapper #sorting-title {
-    margin: 10px 0;
-    font: 400 clamp(1.35rem, 3vw, 1.8rem)/1.25 var(--serif);
-    color: inherit;
-}
-#mental-health-narrative-mapper #sorting-demo p {
-    margin: 12px 0;
-    font: inherit;
+    margin: 0 0 .65rem;
+    font: 400 clamp(1.45rem, 3vw, 1.9rem)/1.25 var(--serif);
     color: inherit;
 }
 #sorting-demo .sort-controls {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 18px 0;
+    gap: 0 clamp(4px, 2vw, 22px);
+    border-bottom: 1px solid var(--sort-line);
+    padding-bottom: 6px;
 }
+#sort-label { font: italic 1.1rem var(--serif); }
 #sorting-demo button {
-    flex: 1 1 5rem;
+    position: relative;
     min-height: 44px;
-    padding: 6px 10px;
+    min-width: 44px;
+    padding: 4px;
+    border: 0;
     background: transparent;
     color: var(--sort-accent);
-    border: 1px solid currentColor;
-    border-radius: 24px;
     font: inherit;
     cursor: pointer;
 }
-#sorting-demo button[aria-pressed="true"] {
-    background: var(--sort-accent);
-    color: var(--sort-paper);
-    font-weight: bold;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+#sorting-demo button[data-rule="mixed"] { margin-inline-start: auto; }
+#sorting-demo button::after {
+    content: "";
+    position: absolute;
+    inset: auto 4px 5px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
 }
-#sorting-demo button:hover { text-decoration: underline; }
-#sorting-demo :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-#sorting-demo button:focus-visible { outline-color: var(--sort-accent); }
+#sorting-demo button[aria-pressed="true"]::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+    #sorting-demo button::after { transition: transform .2s ease; }
+}
+@media (hover: hover) {
+    #sorting-demo button:hover::after { transform: scaleX(1); }
+}
+#sorting-demo :focus-visible { outline: 3px solid var(--sort-accent); outline-offset: 1px; }
 #sorting-demo .sort-board {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-    gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 14px;
+    padding: 2rem 0 1.25rem;
 }
-#sorting-demo .sort-board > div {
-    background: var(--sort-card);
-    padding: 14px 8px;
-    border: 1px solid var(--sort-line);
-    border-radius: 8px;
-    text-align: center;
-    font-size: .91rem;
-}
+#sorting-demo .sort-board > div { flex: 1 1 155px; min-width: 0; text-align: center; }
+#sorting-demo .sort-board strong { font: italic 1rem/1.5 var(--serif); }
+#sorting-demo .sort-board strong:not([hidden]) { display: block; margin-bottom: 14px; }
 #sorting-demo .sort-pieces {
     display: grid;
     grid-template-columns: repeat(6, 40px);
     justify-content: center;
-    align-items: center;
-    justify-items: center;
+    place-items: center;
     grid-auto-rows: 40px;
-    gap: 10px 6px;
-    margin-top: 18px;
+    gap: 14px 10px;
 }
 #sorting-demo [data-groups="2"] .sort-pieces { grid-template-columns: repeat(3, 40px); }
 #sorting-demo [data-groups="3"] .sort-pieces { grid-template-columns: repeat(2, 40px); }
+@container (max-width: 500px) {
+    #sorting-demo [data-groups="3"] > div { flex-basis: 100%; }
+    #sorting-demo [data-groups="3"] .sort-pieces { grid-template-columns: repeat(4, 40px); }
+}
+@container (max-width: 345px) {
+    #sort-label { flex-basis: 100%; }
+    #sorting-demo .sort-controls { font-size: .92rem; column-gap: 4px; }
+}
+@container (max-width: 300px) {
+    #sorting-demo [data-groups="1"] .sort-pieces { grid-template-columns: repeat(3, 40px); }
+}
+@container (max-width: 195px) {
+    #sorting-demo .sort-board .sort-pieces { grid-template-columns: repeat(2, 40px); }
+}
 #sorting-demo .sort-piece {
     position: relative;
     width: 23px;
@@ -4370,11 +4372,18 @@ body.night-mode #sorting-demo {
 #sorting-demo .sort-piece.green {
     background: repeating-linear-gradient(45deg, #a8dfcf 0 5px, #336f64 5px 7px);
 }
-#sorting-demo .sort-bridge { padding-top: 16px; border-top: 1px solid var(--sort-line); }
-#sorting-demo .sort-bridge strong { display: block; margin-bottom: 5px; }
-#sorting-demo a { color: var(--sort-accent); text-decoration: underline; }
-@media (max-width: 600px) {
-    #sorting-demo .sort-board { grid-template-columns: 1fr; }
-    #sorting-demo .sort-pieces { grid-template-columns: repeat(3, 40px); }
-    #sorting-demo [data-groups="3"] .sort-pieces { display: flex; flex-wrap: wrap; justify-content: center; }
+#mental-health-narrative-mapper #sorting-demo .sort-message {
+    font: italic 1rem/1.5 var(--serif);
+    text-align: center;
+    color: inherit;
+    margin: 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--sort-line);
 }
+#mental-health-narrative-mapper #sorting-demo .sort-bridge {
+    font: 1.1rem/1.7 var(--serif);
+    max-width: 64ch;
+    color: inherit;
+    margin: 1.4rem 0 .7rem;
+}
+#sorting-demo a { color: var(--sort-accent); text-decoration: underline; text-underline-offset: 4px; }
