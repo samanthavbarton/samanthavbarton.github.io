@@ -667,12 +667,26 @@
     <h2>Mental-Health Narrative Mapper</h2>
 
     <p class="mapper-intro">
-      An exploratory research project examining how computational text
-      analysis can identify patterns in online mental-health discussions.
-      The project investigates the strengths and limitations of using
-      machine learning techniques to group language and explore patterns
-      in digital communities.
+      If you sort the same stories in two different ways, do you get the same groups?
+      I tried this with 3,360 Reddit posts about mental health.
     </p>
+  </div>
+
+  <div role="region" id="sorting-demo" aria-labelledby="sorting-title" hidden>
+    <span class="sort-kicker">Try it yourself · 12 pieces</span>
+    <h3 id="sorting-title">How many ways can you sort these shapes?</h3>
+    <p>Pick a rule to put the pieces into groups. Then try another rule. Which pieces stay together?</p>
+    <div class="sort-controls" role="group" aria-label="Sort the pieces">
+      <button type="button" data-rule="color" aria-pressed="false">Color</button>
+      <button type="button" data-rule="shape" aria-pressed="false">Shape</button>
+      <button type="button" data-rule="size" aria-pressed="false">Size</button>
+      <button type="button" data-rule="mixed">Reset</button>
+    </div>
+    <div class="sort-board"></div>
+    <p class="sort-message" role="status" aria-atomic="true"></p>
+    <p class="sort-bridge"><strong>What does this have to do with words?</strong>
+      Imagine each piece is a short story. I asked a computer to group 3,360 posts about mental health by the words people used. When I changed how the computer sorted them, different posts ended up together. That’s why I can’t assume people in the same group had the same experience.</p>
+    <a href="#cluster-explorer">See how the posts grouped together ↓</a>
   </div>
 
   <div class="mapper-highlights">
