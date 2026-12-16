@@ -852,12 +852,39 @@ document.addEventListener("DOMContentLoaded", function () {
     const labels = { small: "Small", large: "Large", circle: "Circles", square: "Squares",
         Blue: "Blue · dots", Green: "Green · stripes", Purple: "Purple · solid" };
 
+    // Keep each piece's identity as it moves between groups.
+    const tiles = pieces.map(piece => {
+        const tile = document.createElement("span");
+        tile.className = ["sort-piece", piece.color.toLowerCase(), piece.shape, piece.size].join(" ");
+        piece.tile = tile;
+        return tile;
+    });
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let activeRule;
+    let flights = [];
+    function stopFlights() {
+        flights.forEach(animation => animation.cancel());
+        flights = [];
+    }
+    motion.addEventListener?.("change", stopFlights);
+
     function sort(rule) {
+        if (activeRule === rule) return;
+        // Read interpolated positions before cancelling an interrupted move.
+        const before = activeRule && motion.matches && tiles[0].animate
+            ? tiles.map(tile => tile.getBoundingClientRect()) : null;
+        stopFlights();
+        activeRule = rule;
         const keys = [...new Set(pieces.map(piece => piece[rule]))];
         board.replaceChildren();
         board.dataset.groups = keys.length;
         for (const key of keys) {
             const group = pieces.filter(piece => piece[rule] === key);
+            // Line up matching pieces across the small/large and circle/square cards.
+            if (rule !== "mixed") {
+                group.sort((a, b) => a.size.localeCompare(b.size) ||
+                    a.shape.localeCompare(b.shape) || a.color.localeCompare(b.color));
+            }
             const title = (labels[key] || key) + " (" + group.length + ")";
             const card = document.createElement("div");
             const heading = document.createElement("strong");
@@ -866,11 +893,7 @@ document.addEventListener("DOMContentLoaded", function () {
             row.className = "sort-pieces";
             row.setAttribute("role", "img");
             row.setAttribute("aria-label", group.map(p => p.size + " " + p.color.toLowerCase() + " " + p.shape).join(", "));
-            for (const p of group) {
-                const tile = document.createElement("span");
-                tile.className = "sort-piece " + p.color.toLowerCase() + " " + p.shape + " " + p.size;
-                row.append(tile);
-            }
+            row.append(...group.map(piece => piece.tile));
             card.append(heading, row);
             board.append(card);
         }
@@ -880,6 +903,17 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
         status.textContent = messages[rule];
+        if (!before) return;
+        const after = tiles.map(tile => tile.getBoundingClientRect());
+        tiles.forEach((tile, i) => {
+            const x = before[i].left - after[i].left;
+            const y = before[i].top - after[i].top;
+            if (!x && !y) return;
+            flights.push(tile.animate([
+                { transform: `translate(${x}px, ${y}px)`, zIndex: 2 },
+                { transform: "translate(0, 0)", zIndex: 2 }
+            ], { duration: 540, easing: "cubic-bezier(.35, 0, .2, 1)" }));
+        });
     }
     buttons.forEach(button => button.addEventListener("click", () => sort(button.dataset.rule)));
     sort("mixed");
