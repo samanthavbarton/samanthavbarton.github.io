@@ -827,3 +827,61 @@ document.addEventListener("DOMContentLoaded", function () {
     update();
     explorer.hidden = false;
 })();
+
+// A sorting analogy using every combination once. No post data is used here.
+(function () {
+    const demo = document.getElementById("sorting-demo");
+    if (!demo) return;
+    const board = demo.querySelector(".sort-board");
+    const status = demo.querySelector(".sort-message");
+    const buttons = demo.querySelectorAll("button[data-rule]");
+    const pieces = [
+        ["Blue", "circle", "small"], ["Green", "square", "large"],
+        ["Purple", "circle", "large"], ["Blue", "square", "small"],
+        ["Purple", "square", "large"], ["Green", "circle", "small"],
+        ["Blue", "circle", "large"], ["Purple", "square", "small"],
+        ["Green", "square", "small"], ["Purple", "circle", "small"],
+        ["Blue", "square", "large"], ["Green", "circle", "large"]
+    ].map(([color, shape, size]) => ({ color, shape, size, mixed: "All pieces" }));
+    const messages = {
+        mixed: "All 12 pieces are mixed together. Try Color first. Blue has dots, green has stripes, and purple is solid.",
+        color: "Three groups of four. The blue circle and blue square go together, even though their shapes differ. Try Shape next.",
+        shape: "Six circles and six squares. Now the blue circles sit with the green and purple circles. Try Size next.",
+        size: "Six small pieces and six large ones. The two blue circles are apart now. The pieces stayed the same. Only the rule changed."
+    };
+    const labels = { small: "Small", large: "Large", circle: "Circles", square: "Squares",
+        Blue: "Blue · dots", Green: "Green · stripes", Purple: "Purple · solid" };
+
+    function sort(rule) {
+        const keys = [...new Set(pieces.map(piece => piece[rule]))];
+        board.replaceChildren();
+        board.dataset.groups = keys.length;
+        for (const key of keys) {
+            const group = pieces.filter(piece => piece[rule] === key);
+            const title = (labels[key] || key) + " (" + group.length + ")";
+            const card = document.createElement("div");
+            const heading = document.createElement("strong");
+            heading.textContent = title;
+            const row = document.createElement("div");
+            row.className = "sort-pieces";
+            row.setAttribute("role", "img");
+            row.setAttribute("aria-label", group.map(p => p.size + " " + p.color.toLowerCase() + " " + p.shape).join(", "));
+            for (const p of group) {
+                const tile = document.createElement("span");
+                tile.className = "sort-piece " + p.color.toLowerCase() + " " + p.shape + " " + p.size;
+                row.append(tile);
+            }
+            card.append(heading, row);
+            board.append(card);
+        }
+        buttons.forEach(button => {
+            if (button.dataset.rule !== "mixed") {
+                button.setAttribute("aria-pressed", String(button.dataset.rule === rule));
+            }
+        });
+        status.textContent = messages[rule];
+    }
+    buttons.forEach(button => button.addEventListener("click", () => sort(button.dataset.rule)));
+    sort("mixed");
+    demo.hidden = false;
+})();
