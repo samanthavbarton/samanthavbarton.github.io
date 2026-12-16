@@ -4350,12 +4350,13 @@ body.night-mode #sorting-demo {
     align-items: center;
     justify-items: center;
     grid-auto-rows: 40px;
-    gap: 6px;
-    margin-top: 12px;
+    gap: 10px 6px;
+    margin-top: 18px;
 }
 #sorting-demo [data-groups="2"] .sort-pieces { grid-template-columns: repeat(3, 40px); }
 #sorting-demo [data-groups="3"] .sort-pieces { grid-template-columns: repeat(2, 40px); }
 #sorting-demo .sort-piece {
+    position: relative;
     width: 23px;
     height: 23px;
     border: 1.5px solid #334e5b;
@@ -4376,8 +4377,4 @@ body.night-mode #sorting-demo {
     #sorting-demo .sort-board { grid-template-columns: 1fr; }
     #sorting-demo .sort-pieces { grid-template-columns: repeat(3, 40px); }
     #sorting-demo [data-groups="3"] .sort-pieces { display: flex; flex-wrap: wrap; justify-content: center; }
-}
-@media (prefers-reduced-motion: no-preference) {
-    #sorting-demo .sort-piece { animation: sort-arrival .22s ease-out; }
-    @keyframes sort-arrival { from { transform: translateY(5px); opacity: .6; } }
 }
