@@ -844,10 +844,10 @@ document.addEventListener("DOMContentLoaded", function () {
         ["Blue", "square", "large"], ["Green", "circle", "large"]
     ].map(([color, shape, size]) => ({ color, shape, size, mixed: "All pieces" }));
     const messages = {
-        mixed: "All 12 pieces are mixed together. Try Color first. Blue has dots, green has stripes, and purple is solid.",
-        color: "Three groups of four. The blue circle and blue square go together, even though their shapes differ. Try Shape next.",
-        shape: "Six circles and six squares. Now the blue circles sit with the green and purple circles. Try Size next.",
-        size: "Six small pieces and six large ones. The two blue circles are apart now. The pieces stayed the same. Only the rule changed."
+        mixed: "Same pieces, different ways to group them.",
+        color: "The two blue circles go together, even though one is bigger.",
+        shape: "All six circles go together, whatever their color.",
+        size: "Now the two blue circles are in different groups."
     };
     const labels = { small: "Small", large: "Large", circle: "Circles", square: "Squares",
         Blue: "Blue · dots", Green: "Green · stripes", Purple: "Purple · solid" };
@@ -880,7 +880,7 @@ document.addEventListener("DOMContentLoaded", function () {
         board.dataset.groups = keys.length;
         for (const key of keys) {
             const group = pieces.filter(piece => piece[rule] === key);
-            // Line up matching pieces across the small/large and circle/square cards.
+            // Line up matching pieces across the small/large and circle/square groups.
             if (rule !== "mixed") {
                 group.sort((a, b) => a.size.localeCompare(b.size) ||
                     a.shape.localeCompare(b.shape) || a.color.localeCompare(b.color));
@@ -888,7 +888,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const title = (labels[key] || key) + " (" + group.length + ")";
             const card = document.createElement("div");
             const heading = document.createElement("strong");
-            heading.textContent = title;
+            heading.hidden = rule === "mixed";
+            heading.textContent = heading.hidden ? "" : title;
             const row = document.createElement("div");
             row.className = "sort-pieces";
             row.setAttribute("role", "img");
