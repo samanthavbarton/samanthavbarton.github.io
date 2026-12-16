@@ -673,20 +673,18 @@
   </div>
 
   <div role="region" id="sorting-demo" aria-labelledby="sorting-title" hidden>
-    <span class="sort-kicker">Try it yourself · 12 pieces</span>
-    <h3 id="sorting-title">How many ways can you sort these shapes?</h3>
-    <p>Pick a rule to put the pieces into groups. Then try another rule. Which pieces stay together?</p>
-    <div class="sort-controls" role="group" aria-label="Sort the pieces">
+    <h3 id="sorting-title">How would you sort these shapes?</h3>
+    <div class="sort-controls" role="group" aria-labelledby="sort-label">
+      <span id="sort-label">Sort by</span>
       <button type="button" data-rule="color" aria-pressed="false">Color</button>
       <button type="button" data-rule="shape" aria-pressed="false">Shape</button>
       <button type="button" data-rule="size" aria-pressed="false">Size</button>
-      <button type="button" data-rule="mixed">Reset</button>
+      <button type="button" data-rule="mixed"><span aria-hidden="true">↺ </span>Reset</button>
     </div>
     <div class="sort-board"></div>
     <p class="sort-message" role="status" aria-atomic="true"></p>
-    <p class="sort-bridge"><strong>What does this have to do with words?</strong>
-      Imagine each piece is a short story. I asked a computer to group 3,360 posts about mental health by the words people used. When I changed how the computer sorted them, different posts ended up together. That’s why I can’t assume people in the same group had the same experience.</p>
-    <a href="#cluster-explorer">See how the posts grouped together ↓</a>
+    <p class="sort-bridge">I wondered what would happen if I did the same thing with words. When I changed how the computer grouped those 3,360 posts, different stories ended up together. That made me question how much a shared vocabulary could tell me about a shared experience.</p>
+    <a href="#cluster-explorer">Compare the results ↓</a>
   </div>
 
   <div class="mapper-highlights">
