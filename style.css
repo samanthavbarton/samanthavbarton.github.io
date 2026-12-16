@@ -4190,3 +4190,77 @@ body:not(.night-mode) .ai-transparency {
         transition: none;
     }
 }
+
+/* Keep the expanded mapper readable even on short screens. */
+#mental-health-narrative-mapper.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+#cluster-explorer {
+    margin: 28px 0;
+    padding: clamp(14px, 3vw, 30px);
+    border: 1px solid #b3cacc;
+    background: #f4faf9;
+    color: #203b40;
+    font: 1rem/1.55 var(--sans);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+body.night-mode #cluster-explorer {
+    background: #182b34;
+    color: #effafa;
+    border-color: #587380;
+    color-scheme: dark;
+}
+#cluster-explorer h3 { margin-top: 0; }
+#cluster-explorer p { margin: 12px 0; font: inherit; color: inherit; }
+#cluster-explorer label { display: block; margin: 20px 0 6px; font-weight: 600; }
+#cluster-method {
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 8px;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    background: inherit;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+}
+#cluster-explorer option { background: Canvas; color: CanvasText; }
+#cluster-explorer .split-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: 22px;
+}
+#cluster-explorer .split-bar {
+    height: 18px;
+    margin: 8px 0;
+    background: #c5bce8;
+    border-radius: 3px;
+    overflow: hidden;
+}
+#cluster-explorer .split-bar span {
+    display: block;
+    height: 100%;
+    background: #246966;
+}
+#cluster-explorer .split-counts {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: .9rem;
+}
+#cluster-explorer #cluster-reading {
+    margin: 20px 0;
+    padding-left: 14px;
+    border-left: 3px solid #739f9b;
+}
+#cluster-explorer summary { cursor: pointer; padding: 10px 0; }
+#cluster-explorer footer { margin: 12px 0 0; padding: 0; font-size: .9rem; text-align: left; }
+#cluster-explorer a { color: inherit; text-decoration: underline; }
+#cluster-explorer :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
