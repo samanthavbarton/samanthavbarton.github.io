@@ -782,3 +782,48 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 })();
+
+// Compare published aggregate results without loading individual posts.
+(function () {
+    const explorer = document.getElementById("cluster-explorer");
+    if (!explorer) return;
+    const method = document.getElementById("cluster-method");
+    const original = { name: "Original K-means", smaller: 406, silhouette: "0.0538" };
+    const runs = {
+        hierarchical: {
+            name: "Hierarchical clustering", smaller: 2, silhouette: "0.1110", ari: "−0.0010",
+            note: "Only two posts form the smaller group. The silhouette score rises, but the split tells us very little about differences among the other 3,358 posts."
+        },
+        ablation: {
+            name: "Without “mental” and “health”", smaller: 1451, silhouette: "0.0139", ari: "−0.0068",
+            note: "Removing the two word features produces more even group sizes. The groups are still weakly separated, and the posts grouped together have changed substantially."
+        },
+        repeat: {
+            ...original, name: "Same settings", ari: "1.0000",
+            note: "Repeating the original analysis reproduced the same groups. Switch to another experiment to see how sensitive that result is to the method."
+        }
+    };
+
+    function draw(id, run) {
+        const total = 3360;
+        const larger = total - run.smaller;
+        const count = n => n.toLocaleString("en-US") + " (" + (100 * n / total).toFixed(2) + "%)";
+        // The labels report exact counts even when a segment is narrower than one pixel.
+        document.getElementById(id).innerHTML = `
+            <div class="split-row"><strong>${run.name}</strong><span>Silhouette ${run.silhouette}</span></div>
+            <div class="split-bar" aria-hidden="true"><span style="width:${100 * larger / total}%"></span></div>
+            <div class="split-counts"><span>Larger · ${count(larger)}</span><span>Smaller · ${count(run.smaller)}</span></div>`;
+    }
+
+    function update() {
+        const run = runs[method.value];
+        draw("cluster-comparison", run);
+        document.getElementById("cluster-reading").textContent =
+            "Agreement with original (ARI) " + run.ari + ". " + run.note;
+    }
+
+    draw("cluster-reference", original);
+    method.addEventListener("change", update);
+    update();
+    explorer.hidden = false;
+})();
