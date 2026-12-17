@@ -1,18 +1,45 @@
 
 /* --------------------------------
-   Global styles
+   Design system
 -------------------------------- */
+
+:root {
+    --background: #f6f7f5;
+    --white: #ffffff;
+    --blue-pale: #eaf2f7;
+    --blue-light: #c4dced;
+    --blue: #739fc2;
+    --teal: #729e9a;
+    --teal-dark: #426f70;
+    --lavender: #b8b5d7;
+    --beige: #d9bea0;
+    --ink: #202b34;
+    --muted: #6c777d;
+    --line: #dce2e3;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Helvetica Neue", Arial, sans-serif;
+}
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background-color: #f8f7f4;
-    color: #292c32;
-    font-family: Georgia, serif;
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--sans);
     line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--blue-light);
+    color: var(--ink);
 }
 
 /* --------------------------------
@@ -20,161 +47,1095 @@ body {
 -------------------------------- */
 
 .container {
-    max-width: 850px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 85px 32px;
+    padding: 75px 48px;
 }
 
 /* --------------------------------
-   Header
+   Personal introduction
 -------------------------------- */
 
 .header {
-    padding-bottom: 35px;
-    border-bottom: 1px solid #dedbd5;
+    position: relative;
+    min-height: 430px;
+    padding: 35px 275px 55px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.header::before {
+    content: "RESEARCH / COMMUNICATION / TECHNOLOGY";
+    display: block;
+    margin-bottom: 48px;
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+/* Portrait placeholder */
+
+.header::after {
+    content: "PORTRAIT\A PHOTO TO COME";
+    white-space: pre;
+    position: absolute;
+    top: 85px;
+    right: 0;
+    width: 215px;
+    height: 275px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 110px;
+    color: rgba(255,255,255,0.85);
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 2;
+    background:
+        radial-gradient(ellipse at 52% 35%,
+            rgba(179, 172, 231, 0.9) 0%,
+            transparent 35%),
+        radial-gradient(ellipse at 50% 80%,
+            rgba(75, 112, 157, 0.9) 0%,
+            transparent 55%),
+        linear-gradient(145deg,
+            #252b4a,
+            #343d68 48%,
+            #172d40);
+    border: 1px solid rgba(115, 159, 194, 0.35);
+    box-shadow: 0 12px 35px rgba(34, 48, 70, 0.12);
 }
 
 .header h1 {
-    font-family: Georgia, serif;
-    font-size: 48px;
-    font-weight: 400;
-    letter-spacing: -1.5px;
-    margin: 0 0 8px;
-    color: #242832;
+    max-width: 850px;
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 500;
+    letter-spacing: -5px;
+    line-height: 1.05;
 }
 
 .affiliation {
-    font-size: 14px;
-    color: #77746f;
-    margin-bottom: 18px;
+    margin: 15px 0 18px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.5px;
 }
 
 /* --------------------------------
-   Navigation links
+   Navigation
 -------------------------------- */
 
 .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 22px;
-    margin: 18px 0 25px;
+    gap: 12px 25px;
+    margin: 22px 0 30px;
 }
 
 .links a,
 .read-more {
-    color: #62658b;
-    font-size: 14px;
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
     text-decoration: none;
     border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .links a:hover,
 .read-more:hover {
-    border-bottom-color: #62658b;
+    color: var(--ink);
+    border-bottom-color: var(--lavender);
 }
 
 /* --------------------------------
-   Introduction
+   Introduction text
 -------------------------------- */
 
 .intro {
-    max-width: 680px;
+    max-width: 690px;
     margin: 0;
-    color: #55565d;
-    font-size: 16px;
+    color: #56646b;
+    font-family: var(--serif);
+    font-size: 18px;
     line-height: 1.9;
 }
 
 /* --------------------------------
-   Sections
+   Section headings
 -------------------------------- */
 
 section {
-    padding-top: 42px;
+    padding-top: 75px;
 }
 
 section h2 {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    font-weight: 400;
-    color: #292c32;
-    margin: 0 0 24px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #dedbd5;
+    margin: 0 0 32px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 29px;
+    font-weight: 500;
+    letter-spacing: -1px;
 }
 
 /* --------------------------------
-   Research project cards
+   Project cards
 -------------------------------- */
 
 .item {
-    padding: 0 0 28px;
-    margin-bottom: 28px;
-    border-bottom: 1px solid #e5e2dc;
+    position: relative;
+    padding: 28px 30px 32px;
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.item:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
 }
 
 .item h3 {
-    font-family: Georgia, serif;
-    font-size: 20px;
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 25px;
     font-weight: 400;
-    margin: 0 0 5px;
-    color: #292c32;
+    line-height: 1.4;
 }
 
 .item-meta {
-    color: #85817c;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.4px;
-    margin: 0 0 12px;
+    margin: 0 0 15px;
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
 }
 
 .item p {
-    font-size: 15px;
-    line-height: 1.85;
-    color: #55565d;
+    color: #5d696e;
+    font-size: 14px;
+    line-height: 1.9;
 }
 
 .paper {
-    background-color: #f0efeb;
-    padding: 24px;
-    border-left: 3px solid #8887a8;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    background: var(--blue-pale);
 }
 
 .paper .read-more {
     display: inline-block;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
 .coming-soon {
-    color: #89857f;
-    font-size: 13px;
+    color: var(--muted);
+    font-size: 12px;
     font-style: italic;
 }
 
 /* --------------------------------
-   Mobile layout
+   Mental-health research
 -------------------------------- */
 
-@media (max-width: 600px) {
+#mental-health-narrative-mapper {
+    color: var(--ink);
+}
+
+#mental-health-narrative-mapper h2 {
+    color: var(--ink);
+}
+
+#mental-health-narrative-mapper img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border: 1px solid var(--line);
+    background: var(--white);
+}
+
+/* --------------------------------
+   Reply-Incentive Simulator
+-------------------------------- */
+
+#simulator {
+    margin-top: 28px;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--blue-pale);
+}
+
+#simulator h4 {
+    margin-top: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.simulator-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.simulator-controls button {
+    padding: 11px 17px;
+    border: 1px solid #b9cbd4;
+    border-radius: 2px;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.simulator-controls button:hover {
+    border-color: var(--teal-dark);
+    background: #e1eeeb;
+}
+
+.simulator-controls button.active {
+    border-color: #263d51;
+    background: #263d51;
+    color: var(--white);
+}
+
+.ranked-post {
+    margin: 14px 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--white);
+}
+
+.ranked-post p {
+    margin: 6px 0;
+    color: #59666d;
+    font-size: 14px;
+}
+
+.post-score {
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.simulator-explanation {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* --------------------------------
+   Ranking comparison
+-------------------------------- */
+
+#all-modes-comparison {
+    margin-top: 35px;
+}
+
+#all-modes-comparison h4 {
+    margin-bottom: 12px;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.mode-summary {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--white);
+}
+
+.mode-summary h5 {
+    margin: 0 0 14px;
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.mode-summary p {
+    color: #59666d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mode-summary ol {
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+.mode-summary li {
+    color: var(--ink);
+    font-size: 13px;
+}
+
+/* --------------------------------
+   Methodology and takeaways
+-------------------------------- */
+
+.simulator-methodology,
+.simulator-takeaways {
+    margin-top: 30px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+}
+
+.simulator-methodology h4,
+.simulator-takeaways h4 {
+    margin-bottom: 14px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.simulator-methodology h5 {
+    margin-top: 22px;
+    margin-bottom: 8px;
+    color: var(--teal-dark);
+    font-size: 13px;
+}
+
+.simulator-methodology p,
+.simulator-takeaways p {
+    color: #59666d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.simulator-methodology ul,
+.simulator-takeaways ul {
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+.simulator-methodology li,
+.simulator-takeaways li {
+    margin-bottom: 7px;
+    color: #59666d;
+    font-size: 13px;
+}
+
+/* --------------------------------
+   Individual post scores
+-------------------------------- */
+
+.post-details {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* --------------------------------
+   Accessibility
+-------------------------------- */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+}
+
+/* --------------------------------
+   Responsive design
+-------------------------------- */
+
+@media (max-width: 700px) {
     .container {
-        padding: 55px 22px;
+        padding: 45px 22px;
+    }
+
+    .header {
+        min-height: 0;
+        padding: 25px 0 35px;
+    }
+
+    .header::before {
+        margin-bottom: 30px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .header::after {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 150px;
+        height: 190px;
+        margin: 30px 0 0 auto;
+        padding-top: 70px;
     }
 
     .header h1 {
-        font-size: 38px;
+        font-size: 52px;
+        letter-spacing: -3px;
     }
 
     .intro {
-        font-size: 15px;
+        font-size: 17px;
+    }
+
+    section {
+        padding-top: 55px;
     }
 
     section h2 {
-        font-size: 23px;
+        font-size: 26px;
     }
 
-    .paper {
-        padding: 18px;
+    .item {
+        padding: 23px 20px;
+    }
+
+    .item h3 {
+        font-size: 22px;
+    }
+
+    #simulator {
+        padding: 20px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
     }
 }
 
+@media (max-width: 400px) {
+    .header h1 {
+        font-size: 43px;
+    }
+
+    .links {
+        gap: 12px 18px;
+    }
+
+    .simulator-controls button {
+        width: 100%;
+    }
+}
+
+/* --------------------------------
+   Reduced motion
+-------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* --------------------------------
+   Alternating editorial backgrounds
+-------------------------------- */
+
+/* Research and projects: pale blue */
+
+section {
+    background-color: #EAF2F7;
+    box-shadow: 0 0 0 100vmax #EAF2F7;
+    clip-path: inset(0 -100vmax);
+    padding: 65px 30px 45px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Keep individual project cards white */
+
+.item {
+    background-color: #FFFFFF;
+}
+
+/* --------------------------------
+   Mental-Health Narrative Mapper
+   Editorial research styling
+-------------------------------- */
+
+#mental-health-narrative-mapper {
+    background-color: #EAE8F2;
+    box-shadow: 0 0 0 100vmax #EAE8F2;
+    clip-path: inset(0 -100vmax);
+    padding: 65px 30px;
+    margin-top: 75px !important;
+    margin-bottom: 0;
+    border-top: 1px solid #D8D5E5;
+}
+
+/* Project title */
+
+#mental-health-narrative-mapper h2 {
+    color: var(--ink);
+    border-bottom-color: #D2CFE0;
+}
+
+/* Research subsection headings */
+
+#mental-health-narrative-mapper h3 {
+    margin-top: 30px;
+    margin-bottom: 12px;
+    color: var(--teal-dark);
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+/* Research text */
+
+#mental-health-narrative-mapper p,
+#mental-health-narrative-mapper li {
+    color: #53616A;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Research lists */
+
+#mental-health-narrative-mapper ul {
+    padding-left: 24px;
+}
+
+#mental-health-narrative-mapper li {
+    margin-bottom: 7px;
+}
+
+/* Research charts */
+
+#mental-health-narrative-mapper img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 30px auto;
+    padding: 12px;
+    border: 1px solid #D8D5E5;
+    background-color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(45, 50, 75, 0.06);
+}
+
+/* Keep research charts clean and readable */
+
+#mental-health-narrative-mapper img {
+    background-color: #DCEBE3
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+    section {
+        padding: 45px 18px 30px;
+    }
+
+    #mental-health-narrative-mapper {
+        padding: 40px 18px;
+    }
+}
+
+/* --------------------------------
+   Interactive editorial project cards
+-------------------------------- */
+
+.item {
+    border: 1px solid transparent;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(35, 55, 70, 0.10);
+    border-color: #B8C9D6;
+}
+
+/* Keyboard accessibility */
+
+.item:focus-within {
+    border-color: #739FC2;
+    box-shadow: 0 8px 22px rgba(35, 55, 70, 0.08);
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .item {
+        transition: none;
+    }
+
+    .item:hover {
+        transform: none;
+    }
+}
+
+/* --------------------------------
+   Expandable project details
+-------------------------------- */
+
+.project-details {
+    margin: 22px 0 18px;
+    border-top: 1px solid #DCE2E3;
+    border-bottom: 1px solid #DCE2E3;
+}
+
+.project-details summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    cursor: pointer;
+    list-style: none;
+    color: #426F70;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    transition: color 0.25s ease;
+}
+
+.project-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.project-details summary:hover {
+    color: #739FC2;
+}
+
+.expand-icon {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.project-details[open] .expand-icon {
+    transform: rotate(45deg);
+}
+
+.details-content {
+    padding: 5px 0 18px;
+    animation: revealDetails 0.3s ease;
+}
+
+.details-content h4 {
+    margin: 15px 0 5px;
+    color: #426F70;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.details-content p {
+    margin: 0 0 12px;
+    line-height: 1.7;
+}
+
+@keyframes revealDetails {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-details summary,
+    .expand-icon {
+        transition: none;
+    }
+
+    .details-content {
+        animation: none;
+    }
+}
+
+/* --------------------------------
+   Editorial navigation
+-------------------------------- */
+
+.site-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 38px;
+    padding: 20px 0;
+    margin: 35px 0 25px;
+    border-top: 1px solid #DCE2E3;
+    border-bottom: 1px solid #DCE2E3;
+}
+
+.site-nav a {
+    color: #426F70;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: color 0.25s ease;
+}
+
+.site-nav a:hover {
+    color: #739FC2;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#about,
+#research,
+#mental-health-narrative-mapper,
+#contact {
+    scroll-margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .site-nav {
+        gap: 18px;
+    }
+
+    .site-nav a {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+/* --------------------------------
+   Subtle scroll reveal
+-------------------------------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* --------------------------------
+   Mental-Health Mapper redesign
+-------------------------------- */
+
+.mapper-section {
+    max-width: 1000px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Introduction */
+
+.mapper-header {
+    max-width: 780px;
+    margin-bottom: 45px;
+}
+
+.mapper-eyebrow,
+.mapper-section-label {
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.mapper-eyebrow {
+    margin-bottom: 15px;
+}
+
+.mapper-header h2 {
+    margin-bottom: 22px;
+}
+
+.mapper-intro {
+    max-width: 720px;
+    font-family: var(--serif);
+    font-size: 18px !important;
+    line-height: 1.9 !important;
+}
+
+/* Research highlights */
+
+.mapper-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 35px 0 55px;
+}
+
+.mapper-stat {
+    padding: 22px;
+    border: 1px solid #D8D5E5;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.mapper-stat-number {
+    display: block;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.mapper-stat-label {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Research objective */
+
+.mapper-objective {
+    max-width: 780px;
+    margin: 0 0 55px;
+    padding: 28px 0;
+    border-top: 1px solid #D2CFE0;
+    border-bottom: 1px solid #D2CFE0;
+}
+
+.mapper-section-label {
+    margin-bottom: 14px;
+}
+
+.mapper-objective h3,
+.mapper-results h3,
+.mapper-findings h3 {
+    margin: 12px 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.mapper-objective p:not(.mapper-section-label),
+.mapper-results > p:not(.mapper-section-label) {
+    color: #53616A;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Results and charts */
+
+.mapper-results {
+    margin-bottom: 55px;
+}
+
+.mapper-results h3:not(:first-of-type) {
+    margin-top: 45px;
+}
+
+.mapper-chart {
+    margin: 25px 0 35px;
+    padding: 22px;
+    border: 1px solid #D8D5E5;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.mapper-chart img {
+    width: 100%;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.mapper-chart-caption {
+    margin: 15px 0 0 !important;
+    padding-top: 12px;
+    border-top: 1px solid #E2E0EA;
+    color: var(--muted) !important;
+    font-size: 10px !important;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* Key findings */
+
+.mapper-findings {
+    margin-bottom: 55px;
+    padding: 30px;
+    border: 1px solid #D8D5E5;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.mapper-finding {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 15px;
+    align-items: start;
+    padding: 18px 0;
+    border-top: 1px solid #D8D5E5;
+}
+
+.mapper-finding-number {
+    color: #8580AD;
+    font-family: var(--serif);
+    font-size: 22px;
+}
+
+.mapper-finding p {
+    margin: 0;
+}
+
+/* Expandable research sections */
+
+.mapper-details {
+    margin-bottom: 45px;
+}
+
+.mapper-accordion {
+    margin-top: 12px;
+    border-top: 1px solid #D2CFE0;
+    border-bottom: 1px solid #D2CFE0;
+}
+
+.mapper-accordion + .mapper-accordion {
+    border-top: none;
+}
+
+.mapper-accordion summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5px;
+    color: var(--teal-dark);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.mapper-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.mapper-accordion summary:hover {
+    color: var(--blue);
+}
+
+.mapper-accordion[open] .expand-icon {
+    transform: rotate(45deg);
+}
+
+.mapper-accordion-content {
+    padding: 5px 10px 20px;
+    animation: revealDetails 0.3s ease;
+}
+
+.mapper-accordion-content p,
+.mapper-accordion-content li {
+    color: #53616A;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.mapper-accordion-content li {
+    margin-bottom: 7px;
+}
+
+/* Closing research note */
+
+.mapper-footer {
+    padding-top: 22px;
+    border-top: none;
+}
+
+.mapper-footer p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.mapper-footer strong {
+    color: var(--teal-dark);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    .mapper-highlights {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .mapper-stat {
+        padding: 17px 20px;
+    }
+
+    .mapper-chart {
+        padding: 12px;
+    }
+
+    .mapper-findings {
+        padding: 20px;
+    }
+
+    .mapper-objective h3,
+    .mapper-results h3,
+    .mapper-findings h3 {
+        font-size: 22px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .mapper-accordion-content {
+        animation: none;
+    }
+}

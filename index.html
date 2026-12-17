@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,168 +10,395 @@
 <body>
 <div class="container">
 
-<header class="header">
+<header class="header" id="about">
   <h1>Samantha Barton</h1>
   <p class="affiliation"></p>
-  <div class="links">
-    <a href="mailto:sbarton1@trinity.edu">Email</a>
-    <a href="#">CV</a>
-    <a href="#">GitHub</a>
-    <a href="#">Google Scholar</a>
+
+  <div class="links" id="contact">
+    <a href="mailto:samanthavbarton@outlook.com">Email</a>
+    <a href="https://github.com/samanthavbarton" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/samanthavbarton/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
   </div>
+
   <p class="intro">
-    <p class="intro">
     Nice to meet you! My name is Samantha Barton. I graduated from Trinity University in December 2026 with a Bachelor of Arts in Business, focusing on marketing and communications. My research interests span digital communication, human-AI interaction, and online algorithms, with an emphasis on neurodivergence and accessibility in education.
-</p>
+  </p>
+
 </header>
 
-<section>
+
+<nav class="site-nav">
+  <a href="#about">About</a>
+  <a href="#research">Research &amp; Projects</a>
+  <a href="#mental-health-narrative-mapper">Computational Research</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+
+<section id="research">
   <h2>Research &amp; Projects</h2>
 
-  <div class="item paper">
-    <h3>The ADHD Community for Women on TikTok</h3>
-    <p class="item-meta">Media &amp; cultural analysis · Trinity University, 2026</p>
-    <p>
-      A qualitative analysis of how TikTok's ADHD community, a genuine source of
-      validation for a historically under-diagnosed population is reshaped by an
-      algorithm that rewards emotional immediacy over clinical accuracy. The paper
-      argues that validation, oversimplification, and commodification aren't
-      competing outcomes but a single, structural effect of engagement-optimized
-      platform design.
-    </p>
-    <a href="adhd-tiktok-women.pdf" class="read-more" target="_blank" rel="noopener">Read full paper (PDF) →</a>
-  </div>
 
-  <div class="item">
+ 
+<div class="item paper">
+  <h3>The ADHD Community for Women on TikTok</h3>
+  <p class="item-meta">Media &amp; cultural analysis · Trinity University, 2026</p>
+
+  <p>
+    A qualitative analysis of how TikTok's ADHD community provides validation
+    for a historically underdiagnosed population while also being shaped by
+    engagement-driven platform design. The paper examines how emotional
+    immediacy, rather than clinical accuracy, can influence the visibility
+    and framing of mental health content. It argues that validation,
+    oversimplification, and commodification are not competing outcomes,
+    but interconnected effects of engagement-optimized platform design.
+  </p>
+
+  <details class="project-details">
+    <summary>Explore project <span class="expand-icon">+</span></summary>
+
+    <div class="details-content">
+      <h4>Research focus</h4>
+      <p>
+        How platform design shapes the circulation and interpretation
+        of ADHD-related content, particularly among women.
+      </p>
+
+      <h4>Central question</h4>
+      <p>
+        How does TikTok's engagement-driven environment influence which
+        mental-health narratives become visible and how users interpret them?
+      </p>
+
+      <h4>Key argument</h4>
+      <p>
+        The platform can create meaningful experiences of recognition
+        and validation while simultaneously encouraging simplified
+        or commodified representations of ADHD.
+      </p>
+    </div>
+  </details>
+
+  <a href="adhd-tiktok-women.pdf" class="read-more"
+     target="_blank" rel="noopener">Read full paper (PDF) →</a>
+</div>
+
+
+  <div class="item" id="reply-simulator">
     <h3>Reply-Incentive Simulator</h3>
-    <p class="item-meta">Interactive tool · in progress</p>
+    <p class="item-meta">Interactive research prototype · Working prototype</p>
     <p>
-      A simulation showing how changing what a platform optimizes for — replies,
-      time-on-post, or something else — changes which voices and framings rise to
-      the top, even when the underlying content is identical.
+      An interactive experiment exploring how different platform ranking
+      objectives influence which contributions receive prominence in an
+      online discussion.
     </p>
-    <p class="coming-soon">Details coming soon</p>
+
+    <div id="simulator">
+      <h4>Choose a platform ranking objective</h4>
+
+      <p>
+        Change what the platform prioritizes and observe how the same
+        discussion receives a different ranking.
+      </p>
+
+      <div class="simulator-controls">
+        <button type="button" data-mode="engagement">
+          Maximize engagement
+        </button>
+
+        <button type="button" data-mode="attention">
+          Maximize attention
+        </button>
+
+        <button type="button" data-mode="constructive">
+          Prioritize constructive dialogue
+        </button>
+      </div>
+
+      <div id="ranking-results" aria-live="polite">
+        <p>Select a ranking objective to see how the posts are ranked.</p>
+      </div>
+
+      <div id="visibility-comparison"></div>
+      <div id="all-modes-comparison"></div>
+
+      <div class="simulator-explanation">
+        <p>
+          <strong>About this experiment:</strong>
+          All posts and scores are synthetic. The ranking results
+          illustrate how different scoring priorities can change
+          which contributions receive prominent positions. They
+          do not represent an actual social media platform's algorithm.
+        </p>
+      </div>
+    </div>
+
+    <div class="simulator-methodology">
+      <h4>Research Methodology</h4>
+
+      <p>
+        This prototype uses a fixed set of five synthetic discussion posts.
+        Each post is assigned three illustrative attributes:
+        reply volume, an attention score representing hypothetical
+        audience interest, and a constructiveness score representing
+        the perceived contribution to productive dialogue.
+      </p>
+
+      <p>
+        Reply volume is normalized to a 0–100 scale relative to the
+        highest reply count in the discussion. Attention and
+        constructiveness are also represented on illustrative
+        0–100 scales. Each ranking objective applies different
+        weights to these attributes to calculate a composite
+        ranking score. Posts are then ordered from highest
+        to lowest score.
+      </p>
+
+      <h5>Ranking assumptions</h5>
+
+      <ul>
+        <li>Engagement-driven ranking emphasizes reply volume.</li>
+        <li>Attention-driven ranking emphasizes the attention score.</li>
+        <li>Constructive-dialogue ranking emphasizes the constructiveness score.</li>
+      </ul>
+
+      <h5>Limitations</h5>
+
+      <p>
+        The posts, attributes, and weights are fictional and selected for
+        demonstration purposes. The attention and constructiveness scores
+        are illustrative, researcher-assigned values rather than measurements
+        of actual audience behavior or objective dialogue quality.
+      </p>
+    </div>
+
+    <div class="simulator-takeaways">
+      <h4>Research Questions &amp; Takeaways</h4>
+
+      <p>
+        This experiment explores several questions about the relationship
+        between platform design and online communication:
+      </p>
+
+      <ul>
+        <li>
+          How do different ranking objectives change which contributions
+          receive prominent positions?
+        </li>
+        <li>
+          What happens when platforms prioritize interaction over
+          constructive discussion?
+        </li>
+        <li>
+          How might alternative ranking priorities change the visibility
+          of different perspectives?
+        </li>
+      </ul>
+
+      <p>
+        The prototype illustrates how ranking priorities can change
+        which contributions receive the most prominent positions
+        within the same discussion.
+        It also raises questions about how platforms define and measure
+        desirable forms of engagement.
+      </p>
+    </div>
   </div>
 
   <div class="item">
-    <h3>Labeling Study</h3>
-    <p class="item-meta">Research project · in progress</p>
+    <h3>Trinity University Formula Racing</h3>
+    <p class="item-meta">Student Organization · Marketing &amp; Electrical</p>
     <p>
-      A hands-on, data-driven companion to the TikTok paper, testing how
-      moderation and labeling choices shape the same discourse mechanisms
-      described there.
+      Participated in Trinity University's Formula SAE team, contributing
+      to marketing, communications, sponsorship outreach, and electrical
+      team activities. Collaborated with students across different
+      academic disciplines in a hands-on engineering environment.
+      The experience offered an opportunity to explore how technical
+      projects rely on communication, teamwork, and organizational
+      coordination.
     </p>
-    <p class="coming-soon">Details coming soon</p>
   </div>
 
 </section>
 
-<section>
-  <h2>Publications</h2>
-  <div class="item">
-    <p>Coming soon</p>
+
+<section id="mental-health-narrative-mapper" class="mapper-section">
+
+  <div class="mapper-header">
+    <p class="mapper-eyebrow">INDEPENDENT COMPUTATIONAL RESEARCH · 2026</p>
+
+    <h2>Mental-Health Narrative Mapper</h2>
+
+    <p class="mapper-intro">
+      An exploratory research project examining how computational text
+      analysis can identify patterns in online mental-health discussions.
+      The project investigates the strengths and limitations of using
+      machine learning techniques to group language and explore patterns
+      in digital communities.
+    </p>
   </div>
+
+  <div class="mapper-highlights">
+
+    <div class="mapper-stat">
+      <span class="mapper-stat-number">3,360</span>
+      <span class="mapper-stat-label">Reddit posts</span>
+    </div>
+
+    <div class="mapper-stat">
+      <span class="mapper-stat-number">256</span>
+      <span class="mapper-stat-label">TF-IDF features</span>
+    </div>
+
+    <div class="mapper-stat">
+      <span class="mapper-stat-number">KMeans</span>
+      <span class="mapper-stat-label">Clustering method</span>
+    </div>
+
+  </div>
+
+  <div class="mapper-objective">
+    <p class="mapper-section-label">01 / RESEARCH OBJECTIVE</p>
+
+    <h3>Can algorithms reveal meaningful patterns in online conversations?</h3>
+
+    <p>
+      Explore whether computational clustering can reveal meaningful
+      patterns in how people discuss mental health online, while examining
+      how algorithm choices and text representation influence the results.
+    </p>
+  </div>
+
+  <div class="mapper-results">
+
+    <p class="mapper-section-label">02 / EXPERIMENTAL RESULTS</p>
+
+    <h3>Initial Clustering Results</h3>
+
+    <p>
+      The initial KMeans model produced two clusters. However, its
+      silhouette score of 0.0538 indicated weak separation between groups.
+    </p>
+
+    <div class="mapper-chart">
+      <img
+        src="research_summary.png"
+        alt="Summary of initial mental-health narrative clustering results"
+      />
+      <p class="mapper-chart-caption">
+        FIGURE 01 · Initial clustering results
+      </p>
+    </div>
+
+    <h3>Testing Model Robustness</h3>
+
+    <p>
+      I tested whether the original clustering remained consistent when
+      changing the text representation, clustering algorithm, and selected
+      features. The low Adjusted Rand Index scores showed that alternative
+      experiments produced substantially different groupings.
+    </p>
+
+    <div class="mapper-chart">
+      <img
+        src="robustness_summary.png"
+        alt="Comparison of clustering agreement across robustness experiments"
+      />
+      <p class="mapper-chart-caption">
+        FIGURE 02 · Robustness and clustering agreement
+      </p>
+    </div>
+
+  </div>
+
+  <div class="mapper-findings">
+
+    <p class="mapper-section-label">03 / WHAT EMERGED</p>
+
+    <h3>Key Findings</h3>
+
+    <div class="mapper-finding">
+      <span class="mapper-finding-number">01</span>
+      <p>The original clustering was reproducible under the same settings.</p>
+    </div>
+
+    <div class="mapper-finding">
+      <span class="mapper-finding-number">02</span>
+      <p>
+        Alternative methods and feature selection produced substantially
+        different cluster assignments.
+      </p>
+    </div>
+
+    <div class="mapper-finding">
+      <span class="mapper-finding-number">03</span>
+      <p>
+        The original clusters had weak separation and should not be treated
+        as established narrative categories.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="mapper-details">
+
+    <p class="mapper-section-label">04 / RESEARCH PROCESS</p>
+
+    <details class="mapper-accordion">
+      <summary>
+        Dataset and Methodology
+        <span class="expand-icon">+</span>
+      </summary>
+
+      <div class="mapper-accordion-content">
+        <ul>
+          <li>3,360 historical Reddit posts from the r/mentalhealth community.</li>
+          <li>Dataset period: January through April 2018.</li>
+          <li>Text representation using 256 precomputed TF-IDF features.</li>
+          <li>KMeans clustering to explore patterns in the text.</li>
+          <li>Statistical comparisons and alternative clustering experiments.</li>
+          <li>Feature ablation to test the sensitivity of clustering results.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="mapper-accordion">
+      <summary>
+        Limitations and Next Steps
+        <span class="expand-icon">+</span>
+      </summary>
+
+      <div class="mapper-accordion-content">
+        <p>
+          This project uses one subreddit and a limited historical dataset.
+          TF-IDF captures patterns in word usage rather than deeper meaning
+          or context. The results are exploratory and cannot be generalized
+          to all online mental-health communities.
+        </p>
+
+        <p>
+          Future work could explore alternative text representations,
+          qualitative narrative analysis, and more robust approaches to
+          identifying patterns in online communication.
+        </p>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="mapper-footer">
+    <p>
+      <strong>RESEARCH FOCUS</strong><br />
+      Computational text analysis · Online communities · Algorithmic
+      influence · Digital communication
+    </p>
+  </div>
+
 </section>
+
 
 </div>
-  
-<section id="mental-health-narrative-mapper" style="max-width: 1000px; margin: 80px auto; padding: 30px 20px;">
 
-  <h2>Mental-Health Narrative Mapper</h2>
-
-  <p><strong>Independent Computational Research Project | 2026</strong></p>
-
-  <p>
-    An exploratory research project examining how computational text analysis
-    can identify patterns in online mental-health discussions. The project
-    investigates the strengths and limitations of using machine learning
-    techniques to group language and explore patterns in digital communities.
-  </p>
-
-  <h3>Research Objective</h3>
-
-  <p>
-    Explore whether computational clustering can reveal meaningful patterns
-    in how people discuss mental health online, while examining how algorithm
-    choices and text representation influence the results.
-  </p>
-
-  <h3>Dataset and Methodology</h3>
-
-  <ul>
-    <li>3,360 historical Reddit posts from the r/mentalhealth community.</li>
-    <li>Dataset period: January through April 2018.</li>
-    <li>Text representation using 256 precomputed TF-IDF features.</li>
-    <li>KMeans clustering to explore patterns in the text.</li>
-    <li>Statistical comparisons and alternative clustering experiments.</li>
-    <li>Feature ablation to test the sensitivity of clustering results.</li>
-  </ul>
-
-  <h3>Initial Clustering Results</h3>
-
-  <p>
-    The initial KMeans model produced two clusters. However, its silhouette
-    score of 0.0538 indicated weak separation between groups.
-  </p>
-
-  <img
-    src="research_summary.png"
-    alt="Summary of initial mental-health narrative clustering results"
-    style="width: 100%; height: auto; margin: 20px 0;"
-  />
-
-  <h3>Testing Model Robustness</h3>
-
-  <p>
-    I tested whether the original clustering remained consistent when
-    changing the text representation, clustering algorithm, and selected
-    features. The low Adjusted Rand Index scores showed that alternative
-    experiments produced substantially different groupings.
-  </p>
-
-  <img
-    src="robustness_summary.png"
-    alt="Comparison of clustering agreement across robustness experiments"
-    style="width: 100%; height: auto; margin: 20px 0;"
-  />
-
-  <h3>Key Findings</h3>
-
-  <ul>
-    <li>
-      The original clustering was reproducible under the same settings.
-    </li>
-    <li>
-      Alternative methods and feature selection produced substantially
-      different cluster assignments.
-    </li>
-    <li>
-      The original clusters had weak separation and should not be treated
-      as established narrative categories.
-    </li>
-  </ul>
-
-  <h3>Limitations and Next Steps</h3>
-
-  <p>
-    This project uses one subreddit and a limited historical dataset.
-    TF-IDF captures patterns in word usage rather than deeper meaning
-    or context. The results are exploratory and cannot be generalized
-    to all online mental-health communities.
-  </p>
-
-  <p>
-    Future work could explore alternative text representations, qualitative
-    narrative analysis, and more robust approaches to identifying patterns
-    in online communication.
-  </p>
-
-  <p>
-    <strong>Research focus:</strong> Computational text analysis,
-    online communities, algorithmic influence, and digital communication.
-  </p>
-
-</section>
-
+<script src="script.js"></script>
 </body>
 </html>
