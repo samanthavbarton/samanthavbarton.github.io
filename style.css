@@ -34,23 +34,22 @@ img { max-width:100%; display:block }
 .mast,.mast nav,.links,.catalogue-head,#view-switch,.colophon { display:flex; align-items:center; gap:1.3rem; flex-wrap:wrap }
 .mast,.catalogue-head,.colophon { justify-content:space-between }
 .mast { padding:12px 0; font-size:.95rem; letter-spacing:-.02em; border-bottom:1px solid var(--ink) }
-.signature { font-size:1.18rem; font-weight:600; letter-spacing:-.055em }
+.signature { display:flex; align-items:center; min-height:44px; position:relative; left:max(-14px, -1.5vw) }
+.signature img { width:58px; height:auto }
 .mast nav { margin-left:auto; gap:clamp(1rem,3vw,3rem) }
 .mast nav a,.links a { padding-block:8px }
 .theme-toggle { color:var(--muted); margin-left:2vw }
 .hero { display:grid; grid-template-columns:minmax(0,1fr) 28%; column-gap:7%; row-gap:clamp(24px,3.3vw,55px); align-items:start; padding:clamp(56px,6vw,105px) 0 clamp(65px,7vw,124px) }
 .hero h1 { font:500 min(12.7vw,204px)/.84 var(--sans); letter-spacing:-.083em; margin-left:-.052em }
 .portrait { grid-area:1 / 2 / 3 / 3; align-self:start }
-.portrait div { background:#b3d9ff; isolation:isolate; position:relative }
-.portrait img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 32%; filter:grayscale(1) contrast(1.13); mix-blend-mode:multiply }
-.portrait div::after { content:""; position:absolute; inset:0; background:#071633; mix-blend-mode:screen; pointer-events:none }
+.portrait img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 32%; }
 .portrait figcaption { margin-top:6px; font-size:.82rem; color:var(--muted) }
 .bio { max-width:56ch; font-size:clamp(1rem,1.32vw,1.28rem); letter-spacing:-.022em; line-height:1.35 }
 .links { font-size:.91rem; margin-top:12px; letter-spacing:0 }
 .links a,.colophon a,.return { text-decoration:underline }
 .catalogue-head { border-bottom:1px solid; padding-bottom:10px; gap:6px }
 .catalogue-head h2 { font:500 clamp(1.6rem,3.2vw,3.2rem)/1.1 var(--sans); letter-spacing:-.055em }
-.catalogue-head sup,.number { font:italic 1rem var(--serif); letter-spacing:0 }
+.catalogue-head sup,.number { font: 400 1rem var(--pixel); letter-spacing:0 }
 #view-switch { gap:1rem; color:var(--muted) }
 #view-switch [aria-pressed=true],.simulator-controls button.active { color:var(--ink); text-decoration:underline; text-decoration-thickness:2px }
 .entry { display:grid; grid-template-columns:6% 1fr auto 5%; gap:1rem; align-items:center; border-bottom:1px solid var(--line); padding:1.3rem 0 }
@@ -61,6 +60,19 @@ img { max-width:100%; display:block }
 .discipline,.return { font-size:.9rem }
 .go { justify-self:end; font-size:1.45rem }
 .cover { display:none }
+.project-art {
+  display:block;
+  width:min(100%, 400px);
+  margin-top:clamp(20px, 2.5vw, 36px);
+  font:400 1rem/1 var(--sans);
+  letter-spacing:normal;
+}
+#formula-racing .project-art,
+#mental-health-narrative-mapper .project-art { padding-top:6px }
+.project-art svg { width:100%; display:block; aspect-ratio:16/9 }
+@media (max-width:850px) {
+  .project-art { width:min(100%, 360px); margin-top:1.25rem }
+}
 [data-layout=grid] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px }
 [data-layout=grid] .entry { grid-template-columns:auto 1fr auto; align-content:start; gap:12px; border:0 }
 [data-layout=grid] .cover { display:block; grid-column:1/-1; overflow:hidden }
@@ -93,6 +105,8 @@ li { margin:.45em 0 }
 ul,ol { padding-left:1.3em }
 summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem 0; border-block:1px solid var(--line); cursor:pointer; font-weight:500 }
 summary::-webkit-details-marker { display:none }
+#adhd-tiktok .project-details > summary:hover { text-decoration:none }
+#adhd-tiktok .project-details > summary:hover .project-label { text-decoration:underline }
 .expand-icon { font-size:1.35rem; line-height:1 }
 details[open] > summary .expand-icon { transform:rotate(45deg) }
 .document-card { display:flex; align-items:center; gap:1rem; padding:1.25rem 0; border-block-start:1px solid var(--line) }
@@ -123,11 +137,17 @@ details[open] > summary .expand-icon { transform:rotate(45deg) }
 .mapper-objective h3,.mapper-findings h3 { grid-column:1 }
 .mapper-findings h3 { grid-row:span 3 }
 .mapper-finding { display:flex; gap:1.3rem }
-.mapper-finding-number { font:italic 1.25rem var(--serif) }
+.mapper-finding-number { flex:0 0 2.5ch; white-space:nowrap; font: 400 1.25rem var(--pixel); font-variant-numeric:tabular-nums }
 .mapper-details .mapper-section-label { grid-column:1; grid-row:span 2 }
 .mapper-results > :is(h3,p),.mapper-accordion-content p,.ai-transparency p { max-width:66ch; margin-bottom:1rem }
 .mapper-chart { margin:2rem 0 4rem }
 .mapper-chart img { width:100% }
+/* Map the figures' white canvas to charcoal and retain blue bars under light labels. */
+@media screen {
+  body.night-mode .mapper-chart img {
+    filter: brightness(1.58) invert(1) hue-rotate(180deg) saturate(.52) contrast(.85);
+  }
+}
 .mapper-chart-caption { padding-top:8px }
 .mapper-footer,.colophon { font-size:.9rem; color:var(--muted) }
 .mapper-footer br { display:block }
@@ -137,7 +157,9 @@ details[open] > summary .expand-icon { transform:rotate(45deg) }
 .constellation-detail h3 { margin:1rem 0 }
 .constellation-project-label { margin-top:1.5rem }
 .constellation-project-link { display:block; text-decoration:underline; padding:.4rem 0 }
-.constellation-reset { margin-top:1rem; text-decoration:underline }
+.constellation-reset { margin-top:1rem; font-size:.85rem; color:#707070 }
+.night-mode .constellation-reset { color:#aaa }
+.constellation-reset, .constellation-reset:hover { text-decoration:none }
 .constellation-detail-label { color:var(--muted) }
 .constellation-note { margin-top:1rem }
 /* --------------------------------
@@ -293,9 +315,7 @@ details[open] > summary .expand-icon { transform:rotate(45deg) }
     margin-top: 15px;
     text-align: center;
     color: var(--muted);
-    font-family: var(--serif);
-    font-size: 12px !important;
-    font-style: italic;
+    font: 400 1rem/1.5 var(--pixel);
 }
 
 /* Mobile layout */
@@ -547,7 +567,8 @@ body.night-mode #sorting-demo {
 }
 #mental-health-narrative-mapper #sorting-title {
     margin: 0 0 .65rem;
-    font: 400 clamp(1.45rem, 3vw, 1.9rem)/1.25 var(--serif);
+    font: 400 clamp(1.45rem, 3vw, 1.9rem)/1.25 var(--pixel);
+    letter-spacing: normal;
     color: inherit;
 }
 #sorting-demo .sort-controls {
@@ -558,8 +579,9 @@ body.night-mode #sorting-demo {
     border-bottom: 1px solid var(--sort-line);
     padding-bottom: 6px;
 }
-#sort-label { font: italic 1.1rem var(--serif); }
+#sort-label { font: 400 1.1rem var(--pixel); }
 #sorting-demo button {
+    text-decoration: none;
     position: relative;
     min-height: 44px;
     min-width: 44px;
@@ -596,7 +618,7 @@ body.night-mode #sorting-demo {
     padding: 2rem 0 1.25rem;
 }
 #sorting-demo .sort-board > div { flex: 1 1 155px; min-width: 0; text-align: center; }
-#sorting-demo .sort-board strong { font: italic 1rem/1.5 var(--serif); }
+#sorting-demo .sort-board strong { font: 400 1rem/1.5 var(--pixel); }
 #sorting-demo .sort-board strong:not([hidden]) { display: block; margin-bottom: 14px; }
 #sorting-demo .sort-pieces {
     display: grid;
@@ -638,7 +660,7 @@ body.night-mode #sorting-demo {
     background: repeating-linear-gradient(45deg, #a8dfcf 0 5px, #336f64 5px 7px);
 }
 #mental-health-narrative-mapper #sorting-demo .sort-message {
-    font: italic 1rem/1.5 var(--serif);
+    font: 400 1rem/1.5 var(--sans);
     text-align: center;
     color: inherit;
     margin: 0;
@@ -646,7 +668,7 @@ body.night-mode #sorting-demo {
     border-bottom: 1px solid var(--sort-line);
 }
 #mental-health-narrative-mapper #sorting-demo .sort-bridge {
-    font: 1.1rem/1.7 var(--serif);
+    font: 1.1rem/1.7 var(--sans);
     max-width: 64ch;
     color: inherit;
     margin: 1.4rem 0 .7rem;
@@ -666,6 +688,11 @@ body #mental-health-narrative-mapper #sorting-demo {
 #cluster-explorer #cluster-method { border-radius:0; background:var(--paper); color:var(--ink) }
 #sorting-demo .sort-piece { border-color:#526076 }
 .night-mode #sorting-demo .sort-piece { border-color:#ebecff }
+@media (min-width:851px) {
+  #formula-racing .racing-gallery { width:85%; margin-inline:auto }
+  .hero h1 { font-size:min(11.43vw,183.6px) }
+  .hero .portrait { width:90%; justify-self:end }
+}
 @media (max-width:850px) {
   .mast { gap:0; padding:8px 0 }
   .mast nav { order:3; flex-basis:100%; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:.91rem }
@@ -704,3 +731,86 @@ body #mental-health-narrative-mapper #sorting-demo {
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none !important; animation:none !important }
 }
+
+/* Barton Pixel — a small, self-hosted bitmap-style face for interface text. */
+@font-face {
+  font-family: "Barton Pixel";
+  src: url("data:font/woff;base64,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") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --pixel: "Barton Pixel", "Courier New", monospace }
+.mast nav a, .theme-toggle, .links a, #view-switch button,
+.number, .catalogue-head sup, .mapper-finding-number, .return,
+.simulator-controls button, #sorting-demo button, #cluster-method,
+.constellation-reset, .constellation-project-link, .document-link,
+summary, #cluster-explorer summary, .colophon > a, #sort-label,
+.portrait figcaption, .racing-caption, .racing-gallery-header,
+#racing-counter, .mapper-chart-caption {
+  font: 400 1.125rem/1.35 var(--pixel);
+  letter-spacing: normal;
+  font-synthesis: none;
+}
+.number, .mapper-finding-number { font-size:1.375rem; white-space:nowrap }
+.portrait figcaption { font-size:.875rem; font-family:var(--sans) }
+.catalogue-head sup, .constellation-reset,
+.mapper-chart-caption, .racing-gallery-header, #racing-counter { font-size:1rem }
+.racing-caption { font-family:var(--sans); text-shadow:0 1px 3px #000 }
+.theme-toggle, .links a, .mast nav a { white-space:nowrap }
+.theme-toggle svg, .return svg, .document-link svg, .colophon > a svg { font-size:.88em }
+#sorting-demo button[aria-pressed="true"] { font-weight:400 }
+@media (max-width:620px) {
+  .mast nav a, .theme-toggle, .links a, #view-switch button,
+  .racing-caption, #sorting-demo button, .return { font-size:1rem }
+  .links { column-gap:1rem }
+  .racing-gallery-header { gap:8px; flex-wrap:wrap; letter-spacing:0 }
+  .racing-caption { line-height:1.22 }
+  .number { font-size:1.125rem }
+}
+/* A stepped arrow for the project index, drawn in the current text color. */
+.go svg { display:none }
+.go::before {
+  content:"";
+  display:inline-block;
+  width:.85em;
+  height:.85em;
+  background:currentColor;
+  clip-path:polygon(0 0,20% 0,20% 10%,30% 10%,30% 20%,40% 20%,40% 30%,50% 30%,50% 40%,60% 40%,60% 50%,70% 50%,70% 60%,80% 60%,80% 30%,100% 30%,100% 100%,30% 100%,30% 80%,60% 80%,60% 70%,50% 70%,50% 60%,40% 60%,40% 50%,30% 50%,30% 40%,20% 40%,20% 30%,10% 30%,10% 20%,0 20%);
+}
+@media (hover:hover) and (pointer:fine) {
+  body { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2228%22%20viewBox%3D%220%200%2024%2028%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22white%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20d%3D%22M2%202h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-7v2h2v4h-4v-4H7v-2H6v2H4v2H2Z%22%2F%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M2%202h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-7v2h2v4h-4v-4H7v-2H6v2H4v2H2Z%22%2F%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M4%206h2v2h2v2h2v2h2v2h2v2H6v2H4Z%22%2F%3E%3C%2Fsvg%3E") 2 2, auto }
+  a, button, summary, select, .constellation-node { cursor:pointer }
+  p, li { cursor:text }
+  a p, a li { cursor:pointer }
+}
+
+/* Keep the racing introduction together beside the title and artwork. */
+@media (min-width:851px) {
+  #formula-racing { grid-template-rows:auto max-content max-content auto; }
+  #formula-racing > h3 { grid-row:2 / span 3; }
+}
+@media (max-width:850px) {
+  #formula-racing > .item-meta + p { margin-bottom:1rem; }
+}
+
+#mental-health-narrative-mapper #sorting-title,
+#sorting-demo #sort-label,
+#sorting-demo button { font-family:var(--sans); }
+
+/* Prevent Safari from propagating summary underlines to rotating icons. */
+#mental-health-narrative-mapper .mapper-accordion > summary,
+#mental-health-narrative-mapper .mapper-accordion > summary:hover,
+#mental-health-narrative-mapper .mapper-accordion > summary:focus,
+#mental-health-narrative-mapper .mapper-accordion > summary:active {
+  text-decoration: none !important;
+  -webkit-text-decoration: none !important;
+}
+#mental-health-narrative-mapper .mapper-accordion > summary .expand-icon {
+  display: inline-block;
+  text-decoration: none !important;
+  -webkit-text-decoration: none !important;
+}
+
+/* Use a smaller, regular sans-serif label for the constellation reset. */
+.constellation-reset { font: 400 .8rem/1.35 var(--sans); }

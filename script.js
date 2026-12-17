@@ -620,7 +620,9 @@ document.addEventListener("DOMContentLoaded", function () {
             isNight
         );
 
-        themeIcon.textContent = isNight ? "☀" : "☾";
+        themeIcon.innerHTML = isNight
+            ? '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.13em" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>'
+            : '<svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.13em" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20A10 10 0 1 1 15 2.5A10 10 0 0 0 19 20Z"/></svg>';
 
         themeLabel.textContent = isNight
             ? "Day mode"
@@ -736,7 +738,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ["Blue", "square", "large"], ["Green", "circle", "large"]
     ].map(([color, shape, size]) => ({ color, shape, size, mixed: "All pieces" }));
     const messages = {
-        mixed: "Same pieces, different ways to group them.",
+        mixed: "What makes two pieces belong together?",
         color: "The two blue circles go together, even though one is bigger.",
         shape: "All six circles go together, whatever their color.",
         size: "Now the two blue circles are in different groups."
@@ -811,4 +813,57 @@ document.addEventListener("DOMContentLoaded", function () {
     buttons.forEach(button => button.addEventListener("click", () => sort(button.dataset.rule)));
     sort("mixed");
     demo.hidden = false;
+})();
+
+// Type the name once, keeping both lines in the layout from the first frame.
+(function () {
+    const heading = document.querySelector(".hero h1");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!heading || motion.matches) return;
+    const words = Array.from(heading.childNodes).filter(node =>
+        node.nodeType === 3 && node.textContent.trim()
+    );
+    if (!words.length) return;
+
+    const typingSpeed = 160;
+    const original = Array.from(heading.childNodes);
+    heading.setAttribute("aria-label", words.map(node => node.textContent.trim()).join(" "));
+    const letters = [];
+    for (const word of words) {
+        const line = document.createElement("span");
+        line.setAttribute("aria-hidden", "true");
+        for (const character of word.textContent.trim()) {
+            const letter = document.createElement("span");
+            letter.textContent = character;
+            letter.style.visibility = "hidden";
+            line.append(letter);
+            letters.push(letter);
+        }
+        word.replaceWith(line);
+    }
+
+    const cursor = document.createElement("span");
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.style.cssText = "position:absolute;top:.12em;width:2px;height:.82em;background:currentColor;pointer-events:none";
+    const blink = setInterval(() => {
+        cursor.style.opacity = cursor.style.opacity === "0" ? "1" : "0";
+    }, 300);
+    let index = 0;
+    let timer;
+    function finish() {
+        clearTimeout(timer);
+        clearInterval(blink);
+        heading.replaceChildren(...original);
+        motion.removeEventListener?.("change", finish);
+    }
+    function type() {
+        const letter = letters[index++];
+        letter.style.visibility = "visible";
+        letter.style.position = "relative";
+        cursor.style.left = "calc(100% + .08em)";
+        letter.append(cursor);
+        timer = index === letters.length ? setTimeout(finish, 400) : setTimeout(type, typingSpeed);
+    }
+    motion.addEventListener?.("change", finish);
+    timer = setTimeout(type, 200);
 })();
