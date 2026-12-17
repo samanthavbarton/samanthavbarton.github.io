@@ -782,3 +782,141 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 })();
+
+// Compare published aggregate results without loading individual posts.
+(function () {
+    const explorer = document.getElementById("cluster-explorer");
+    if (!explorer) return;
+    const method = document.getElementById("cluster-method");
+    const original = { name: "Original K-means", smaller: 406, silhouette: "0.0538" };
+    const runs = {
+        hierarchical: {
+            name: "Hierarchical clustering", smaller: 2, silhouette: "0.1110", ari: "−0.0010",
+            note: "Only two posts form the smaller group. The silhouette score rises, but the split tells us very little about differences among the other 3,358 posts."
+        },
+        ablation: {
+            name: "Without “mental” and “health”", smaller: 1451, silhouette: "0.0139", ari: "−0.0068",
+            note: "Removing the two word features produces more even group sizes. The groups are still weakly separated, and the posts grouped together have changed substantially."
+        },
+        repeat: {
+            ...original, name: "Same settings", ari: "1.0000",
+            note: "Repeating the original analysis reproduced the same groups. Switch to another experiment to see how sensitive that result is to the method."
+        }
+    };
+
+    function draw(id, run) {
+        const total = 3360;
+        const larger = total - run.smaller;
+        const count = n => n.toLocaleString("en-US") + " (" + (100 * n / total).toFixed(2) + "%)";
+        // The labels report exact counts even when a segment is narrower than one pixel.
+        document.getElementById(id).innerHTML = `
+            <div class="split-row"><strong>${run.name}</strong><span>Silhouette ${run.silhouette}</span></div>
+            <div class="split-bar" aria-hidden="true"><span style="width:${100 * larger / total}%"></span></div>
+            <div class="split-counts"><span>Larger · ${count(larger)}</span><span>Smaller · ${count(run.smaller)}</span></div>`;
+    }
+
+    function update() {
+        const run = runs[method.value];
+        draw("cluster-comparison", run);
+        document.getElementById("cluster-reading").textContent =
+            "Agreement with original (ARI) " + run.ari + ". " + run.note;
+    }
+
+    draw("cluster-reference", original);
+    method.addEventListener("change", update);
+    update();
+    explorer.hidden = false;
+})();
+
+// A sorting analogy using every combination once. No post data is used here.
+(function () {
+    const demo = document.getElementById("sorting-demo");
+    if (!demo) return;
+    const board = demo.querySelector(".sort-board");
+    const status = demo.querySelector(".sort-message");
+    const buttons = demo.querySelectorAll("button[data-rule]");
+    const pieces = [
+        ["Blue", "circle", "small"], ["Green", "square", "large"],
+        ["Purple", "circle", "large"], ["Blue", "square", "small"],
+        ["Purple", "square", "large"], ["Green", "circle", "small"],
+        ["Blue", "circle", "large"], ["Purple", "square", "small"],
+        ["Green", "square", "small"], ["Purple", "circle", "small"],
+        ["Blue", "square", "large"], ["Green", "circle", "large"]
+    ].map(([color, shape, size]) => ({ color, shape, size, mixed: "All pieces" }));
+    const messages = {
+        mixed: "Same pieces, different ways to group them.",
+        color: "The two blue circles go together, even though one is bigger.",
+        shape: "All six circles go together, whatever their color.",
+        size: "Now the two blue circles are in different groups."
+    };
+    const labels = { small: "Small", large: "Large", circle: "Circles", square: "Squares",
+        Blue: "Blue · dots", Green: "Green · stripes", Purple: "Purple · solid" };
+
+    // Keep each piece's identity as it moves between groups.
+    const tiles = pieces.map(piece => {
+        const tile = document.createElement("span");
+        tile.className = ["sort-piece", piece.color.toLowerCase(), piece.shape, piece.size].join(" ");
+        piece.tile = tile;
+        return tile;
+    });
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let activeRule;
+    let flights = [];
+    function stopFlights() {
+        flights.forEach(animation => animation.cancel());
+        flights = [];
+    }
+    motion.addEventListener?.("change", stopFlights);
+
+    function sort(rule) {
+        if (activeRule === rule) return;
+        // Read interpolated positions before cancelling an interrupted move.
+        const before = activeRule && motion.matches && tiles[0].animate
+            ? tiles.map(tile => tile.getBoundingClientRect()) : null;
+        stopFlights();
+        activeRule = rule;
+        const keys = [...new Set(pieces.map(piece => piece[rule]))];
+        board.replaceChildren();
+        board.dataset.groups = keys.length;
+        for (const key of keys) {
+            const group = pieces.filter(piece => piece[rule] === key);
+            // Line up matching pieces across the small/large and circle/square groups.
+            if (rule !== "mixed") {
+                group.sort((a, b) => a.size.localeCompare(b.size) ||
+                    a.shape.localeCompare(b.shape) || a.color.localeCompare(b.color));
+            }
+            const title = (labels[key] || key) + " (" + group.length + ")";
+            const card = document.createElement("div");
+            const heading = document.createElement("strong");
+            heading.hidden = rule === "mixed";
+            heading.textContent = heading.hidden ? "" : title;
+            const row = document.createElement("div");
+            row.className = "sort-pieces";
+            row.setAttribute("role", "img");
+            row.setAttribute("aria-label", group.map(p => p.size + " " + p.color.toLowerCase() + " " + p.shape).join(", "));
+            row.append(...group.map(piece => piece.tile));
+            card.append(heading, row);
+            board.append(card);
+        }
+        buttons.forEach(button => {
+            if (button.dataset.rule !== "mixed") {
+                button.setAttribute("aria-pressed", String(button.dataset.rule === rule));
+            }
+        });
+        status.textContent = messages[rule];
+        if (!before) return;
+        const after = tiles.map(tile => tile.getBoundingClientRect());
+        tiles.forEach((tile, i) => {
+            const x = before[i].left - after[i].left;
+            const y = before[i].top - after[i].top;
+            if (!x && !y) return;
+            flights.push(tile.animate([
+                { transform: `translate(${x}px, ${y}px)`, zIndex: 2 },
+                { transform: "translate(0, 0)", zIndex: 2 }
+            ], { duration: 540, easing: "cubic-bezier(.35, 0, .2, 1)" }));
+        });
+    }
+    buttons.forEach(button => button.addEventListener("click", () => sort(button.dataset.rule)));
+    sort("mixed");
+    demo.hidden = false;
+})();

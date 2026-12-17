@@ -667,12 +667,24 @@
     <h2>Mental-Health Narrative Mapper</h2>
 
     <p class="mapper-intro">
-      An exploratory research project examining how computational text
-      analysis can identify patterns in online mental-health discussions.
-      The project investigates the strengths and limitations of using
-      machine learning techniques to group language and explore patterns
-      in digital communities.
+      If you sort the same stories in two different ways, do you get the same groups?
+      I tried this with 3,360 Reddit posts about mental health.
     </p>
+  </div>
+
+  <div role="region" id="sorting-demo" aria-labelledby="sorting-title" hidden>
+    <h3 id="sorting-title">How would you sort these shapes?</h3>
+    <div class="sort-controls" role="group" aria-labelledby="sort-label">
+      <span id="sort-label">Sort by</span>
+      <button type="button" data-rule="color" aria-pressed="false">Color</button>
+      <button type="button" data-rule="shape" aria-pressed="false">Shape</button>
+      <button type="button" data-rule="size" aria-pressed="false">Size</button>
+      <button type="button" data-rule="mixed"><span aria-hidden="true">↺ </span>Reset</button>
+    </div>
+    <div class="sort-board"></div>
+    <p class="sort-message" role="status" aria-atomic="true"></p>
+    <p class="sort-bridge">I wondered what would happen if I did the same thing with words. When I changed how the computer grouped those 3,360 posts, different stories ended up together. That made me question how much a shared vocabulary could tell me about a shared experience.</p>
+    <a href="#cluster-explorer">Compare the results ↓</a>
   </div>
 
   <div class="mapper-highlights">
@@ -709,6 +721,28 @@
   <div class="mapper-results">
 
     <p class="mapper-section-label">02 / EXPERIMENTAL RESULTS</p>
+
+    <div id="cluster-explorer" hidden>
+      <h3>How much do the groups change?</h3>
+      <p>Compare the same 3,360 posts across experiments. Each bar shows the full dataset, with the larger group on the left. Group membership can change between runs.</p>
+      <label for="cluster-method">Compare the original K-means result with</label>
+      <select id="cluster-method">
+        <option value="hierarchical">Hierarchical</option>
+        <option value="ablation">Remove two features</option>
+        <option value="repeat">Repeat run</option>
+      </select>
+      <div id="cluster-reference"></div>
+      <div role="status" aria-atomic="true">
+        <div id="cluster-comparison"></div>
+        <p id="cluster-reading"></p>
+      </div>
+      <details>
+        <summary>How to read the scores</summary>
+        <p>Silhouette measures how well posts fit their own cluster compared with the other cluster. Values near zero suggest weak separation.</p>
+        <p>The Adjusted Rand Index (ARI) compares which posts were grouped together, accounting for chance. A score of 1 means identical groupings. Scores near zero indicate about as much agreement as chance would predict.</p>
+      </details>
+      <footer>These are recorded results. The groups describe word use and cannot establish diagnoses or distinct narrative types. <a href="https://github.com/samanthavbarton/samanthavbarton.github.io/blob/main/RESEARCH_LOG.md">Read the research log</a></footer>
+    </div>
 
     <h3>Initial Clustering Results</h3>
 
