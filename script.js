@@ -161,6 +161,7 @@ function displayRanking(mode) {
 
   document.querySelectorAll(".simulator-controls button").forEach(button => {
     button.classList.toggle("active", button.dataset.mode === mode);
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
   });
 }
 
@@ -220,33 +221,18 @@ function displayAllModesComparison() {
 
 displayAllModesComparison();
 // --------------------------------
-// Subtle scroll reveal
-// --------------------------------
-
-document.addEventListener("DOMContentLoaded", () => {
-    const revealElements = document.querySelectorAll(
-        ".header, .site-nav, #research, #mental-health-narrative-mapper"
-    );
-
-    revealElements.forEach(element => {
-        element.classList.add("reveal");
-    });
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.12
-    });
-
-    revealElements.forEach(element => {
-        observer.observe(element);
-    });
-});
+// Switch the same project links between an index and illustrated covers.
+(function () {
+    const controls = document.getElementById("view-switch");
+    const catalogue = document.querySelector(".catalogue");
+    if (!controls || !catalogue) return;
+    const buttons = controls.querySelectorAll("button");
+    buttons.forEach(button => button.addEventListener("click", () => {
+        catalogue.dataset.layout = button.dataset.view;
+        buttons.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+    }));
+    controls.hidden = false;
+})();
 
 /* --------------------------------
    Formula Racing photo carousel
@@ -325,48 +311,6 @@ document.addEventListener("DOMContentLoaded", function () {
     showSlide(0);
 
 });
-
-// --------------------------------
-// Name typewriter animation
-// --------------------------------
-
-(function () {
-    const nameElement = document.getElementById("animated-name");
-
-    if (!nameElement) return;
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion) return;
-
-    const fullName = nameElement.textContent.trim();
-    const typingSpeed = 165;
-
-    let letterIndex = 0;
-
-    nameElement.setAttribute("aria-label", fullName);
-    nameElement.style.minHeight = nameElement.offsetHeight + "px";
-    nameElement.textContent = "";
-    nameElement.classList.add("is-typing");
-
-    function typeName() {
-        if (letterIndex < fullName.length) {
-            nameElement.textContent += fullName.charAt(letterIndex);
-            letterIndex++;
-
-            setTimeout(typeName, typingSpeed);
-        } else {
-            setTimeout(function () {
-                nameElement.classList.remove("is-typing");
-                nameElement.style.minHeight = "";
-            }, 400);
-        }
-    }
-
-    setTimeout(typeName, 200);
-})();
 
 // --------------------------------
 // Interactive Research Constellation
@@ -652,58 +596,6 @@ document.addEventListener("DOMContentLoaded", function () {
         resetButton.hidden = true;
 
     });
-
-})();
-
-// --------------------------------
-// Constellation entrance animation
-// --------------------------------
-
-(function () {
-
-    const constellation = document.getElementById(
-        "research-constellation"
-    );
-
-    if (!constellation) return;
-
-    if (window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches) return;
-
-    if (!("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(
-        function (entries) {
-
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-
-                    constellation.classList.add(
-                        "is-visible"
-                    );
-
-                    observer.disconnect();
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.15
-        }
-    );
-
-    constellation.addEventListener("focusin", function () {
-        constellation.classList.remove("constellation-animate");
-        observer.disconnect();
-    });
-
-    constellation.classList.add("constellation-animate");
-
-    observer.observe(constellation);
 
 })();
 
