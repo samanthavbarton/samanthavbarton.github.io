@@ -1059,6 +1059,27 @@
 
 <script src="script.js"></script>
 
+<!-- Personal browser preference for Umami; GoatCounter remains independent. -->
+<script>
+(function () {
+    const url = new URL(window.location.href);
+    const preference = url.searchParams.get("exclude-me");
+    if (preference !== "1" && preference !== "0") return;
+
+    try {
+        if (preference === "1") {
+            localStorage.setItem("umami.disabled", "1");
+        } else {
+            localStorage.removeItem("umami.disabled");
+        }
+        url.searchParams.delete("exclude-me");
+        window.history.replaceState(window.history.state, "", url.href);
+    } catch (error) {
+        // The portfolio remains usable if browser storage is unavailable.
+    }
+})();
+</script>
+
 <script data-goatcounter="https://samanthavbarton.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
