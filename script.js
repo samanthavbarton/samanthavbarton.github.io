@@ -248,4 +248,537 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+/* --------------------------------
+   Formula Racing photo carousel
+-------------------------------- */
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    const gallery = document.querySelector(".racing-gallery");
+
+    if (!gallery) return;
+
+    const slides = gallery.querySelectorAll(".racing-slide");
+    const dots = gallery.querySelectorAll(".racing-dot");
+    const prevButton = gallery.querySelector(".racing-prev");
+    const nextButton = gallery.querySelector(".racing-next");
+    const counter = document.getElementById("racing-counter");
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+            slide.setAttribute("aria-hidden", i !== currentSlide);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentSlide);
+            dot.setAttribute("aria-pressed", i === currentSlide);
+        });
+
+        counter.textContent =
+            String(currentSlide + 1).padStart(2, "0") +
+            " / " +
+            String(slides.length).padStart(2, "0");
+    }
+
+    /* Previous photograph */
+
+    prevButton.addEventListener("click", function () {
+        showSlide(currentSlide - 1);
+    });
+
+    /* Next photograph */
+
+    nextButton.addEventListener("click", function () {
+        showSlide(currentSlide + 1);
+    });
+
+    /* Clickable navigation dots */
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", function () {
+            showSlide(index);
+        });
+    });
+
+    /* Keyboard navigation */
+
+    gallery.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            showSlide(currentSlide - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            showSlide(currentSlide + 1);
+        }
+    });
+
+    /* Initialize carousel */
+
+    showSlide(0);
+
+});
+
+// --------------------------------
+// Name typewriter animation
+// --------------------------------
+
+(function () {
+    const nameElement = document.getElementById("animated-name");
+
+    if (!nameElement) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    const fullName = nameElement.textContent.trim();
+    const typingSpeed = 165;
+
+    let letterIndex = 0;
+
+    nameElement.setAttribute("aria-label", fullName);
+    nameElement.style.minHeight = nameElement.offsetHeight + "px";
+    nameElement.textContent = "";
+    nameElement.classList.add("is-typing");
+
+    function typeName() {
+        if (letterIndex < fullName.length) {
+            nameElement.textContent += fullName.charAt(letterIndex);
+            letterIndex++;
+
+            setTimeout(typeName, typingSpeed);
+        } else {
+            setTimeout(function () {
+                nameElement.classList.remove("is-typing");
+                nameElement.style.minHeight = "";
+            }, 400);
+        }
+    }
+
+    setTimeout(typeName, 200);
+})();
+
+// --------------------------------
+// Interactive Research Constellation
+// --------------------------------
+
+(function () {
+
+    const constellation = document.getElementById(
+        "research-constellation"
+    );
+
+    if (!constellation) return;
+
+    const topics = {
+
+        "algorithmic": {
+            number: "01",
+            title: "Algorithmic Systems",
+            description:
+                "How do platform design and ranking incentives shape whose voices are heard, what information becomes visible, and how people exercise agency in digital environments?",
+            projects: [
+                ["Reply-Incentive Simulator", "#reply-simulator"],
+                ["ADHD on TikTok", "#adhd-tiktok"]
+            ]
+        },
+
+        "human-ai": {
+            number: "02",
+            title: "Human-AI Interaction",
+            description:
+                "How can artificial intelligence support human curiosity, learning, creativity, and exploration while preserving individual agency and critical thinking?",
+            projects: [
+                ["Mental-Health Narrative Mapper", "#mental-health-narrative-mapper"],
+                ["AI Research Transparency", "#ai-transparency"]
+            ]
+        },
+
+        "sensemaking": {
+            number: "03",
+            title: "Information & Sensemaking",
+            description:
+                "How can computational methods and interactive visualizations help people discover patterns, explore complex information, and develop understanding without losing important human context?",
+            projects: [
+                ["Mental-Health Narrative Mapper", "#mental-health-narrative-mapper"]
+            ]
+        },
+
+        "dialogue": {
+            number: "04",
+            title: "Constructive Dialogue",
+            description:
+                "How can digital communication systems encourage meaningful exchanges, listening, and mutual understanding rather than simply maximizing engagement?",
+            projects: [
+                ["Reply-Incentive Simulator", "#reply-simulator"]
+            ]
+        },
+
+        "identity": {
+            number: "05",
+            title: "Identity & Narratives",
+            description:
+                "How do digital communities and algorithmically mediated environments influence the ways people interpret, communicate, and understand their lived experiences?",
+            projects: [
+                ["ADHD on TikTok", "#adhd-tiktok"],
+                ["Mental-Health Narrative Mapper", "#mental-health-narrative-mapper"]
+            ]
+        },
+
+        "accessibility": {
+            number: "06",
+            title: "Neurodiversity & Accessibility",
+            description:
+                "How can emerging technologies better accommodate diverse cognitive experiences and make participation, learning, information discovery, and communication more accessible?",
+            projects: [
+                ["ADHD on TikTok", "#adhd-tiktok"]
+            ]
+        }
+
+    };
+
+    const nodes = constellation.querySelectorAll(
+        ".constellation-node"
+    );
+
+    const connections = constellation.querySelectorAll(
+        ".constellation-connections line"
+    );
+
+    const label = document.getElementById(
+        "constellation-label"
+    );
+
+    const title = document.getElementById(
+        "constellation-title"
+    );
+
+    const description = document.getElementById(
+        "constellation-description"
+    );
+
+    const projects = document.getElementById(
+        "constellation-projects"
+    );
+
+    const resetButton = document.getElementById(
+        "constellation-reset"
+    );
+
+    let selectedTopic = null;
+
+    // Illuminate connected research interests
+
+    function highlightConnections(topic) {
+
+        connections.forEach(function (line) {
+
+            const connectedTopics =
+                line.dataset.nodes.split(" ");
+
+            line.classList.toggle(
+                "active",
+                connectedTopics.includes(topic)
+            );
+
+        });
+
+    }
+
+    // Display selected research interest
+
+    function selectTopic(topic) {
+
+        const information = topics[topic];
+
+        if (!information) return;
+
+        selectedTopic = topic;
+
+        nodes.forEach(function (node) {
+
+            const isSelected =
+                node.dataset.topic === topic;
+
+            node.classList.toggle(
+                "active",
+                isSelected
+            );
+
+            node.setAttribute(
+                "aria-pressed",
+                String(isSelected)
+            );
+
+        });
+
+        highlightConnections(topic);
+
+        label.textContent =
+            "Research Interest / " + information.number;
+
+        title.textContent = information.title;
+
+        description.textContent =
+            information.description;
+
+        projects.replaceChildren();
+
+        const projectLabel =
+            document.createElement("span");
+
+        projectLabel.className =
+            "constellation-project-label";
+
+        projectLabel.textContent =
+            "Related Work";
+
+        projects.appendChild(projectLabel);
+
+        information.projects.forEach(function (project) {
+
+            const target = document.getElementById(
+                project[1].slice(1)
+            );
+
+            const link = document.createElement(
+                target ? "a" : "span"
+            );
+
+            link.className =
+                "constellation-project-link";
+
+            link.textContent = project[0];
+
+            if (target) {
+                link.href = project[1];
+            }
+
+            projects.appendChild(link);
+
+        });
+
+        resetButton.hidden = false;
+
+    }
+
+    // Mouse and keyboard interaction
+
+    nodes.forEach(function (node) {
+
+        const topic = node.dataset.topic;
+
+        node.addEventListener("click", function () {
+            selectTopic(topic);
+        });
+
+        node.addEventListener("mouseenter", function () {
+            highlightConnections(topic);
+        });
+
+        node.addEventListener("mouseleave", function () {
+            highlightConnections(selectedTopic);
+        });
+
+        node.addEventListener("focus", function () {
+            highlightConnections(topic);
+        });
+
+        node.addEventListener("blur", function () {
+            highlightConnections(selectedTopic);
+        });
+
+        node.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                selectTopic(topic);
+
+            }
+
+        });
+
+    });
+
+    // Reset constellation
+
+    resetButton.addEventListener("click", function () {
+
+        selectedTopic = null;
+
+        nodes.forEach(function (node) {
+
+            node.classList.remove("active");
+
+            node.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
+        });
+
+        highlightConnections(null);
+
+        label.textContent =
+            "Central Research Theme";
+
+        title.textContent =
+            "Human Experiences";
+
+        description.textContent =
+            "How do digital technologies shape the ways people communicate, understand themselves, and make sense of the world around them?";
+
+        projects.replaceChildren();
+
+        nodes[0].focus();
+
+        highlightConnections(null);
+
+        resetButton.hidden = true;
+
+    });
+
+})();
+
+// --------------------------------
+// Constellation entrance animation
+// --------------------------------
+
+(function () {
+
+    const constellation = document.getElementById(
+        "research-constellation"
+    );
+
+    if (!constellation) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+        function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    constellation.classList.add(
+                        "is-visible"
+                    );
+
+                    observer.disconnect();
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    constellation.addEventListener("focusin", function () {
+        constellation.classList.remove("constellation-animate");
+        observer.disconnect();
+    });
+
+    constellation.classList.add("constellation-animate");
+
+    observer.observe(constellation);
+
+})();
+
+// --------------------------------
+// Day and Night Mode
+// --------------------------------
+
+(function () {
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    if (!themeToggle || !themeIcon || !themeLabel) return;
+
+    // Apply the selected theme
+
+    function applyTheme(isNight) {
+
+        document.body.classList.toggle(
+            "night-mode",
+            isNight
+        );
+
+        themeIcon.textContent = isNight ? "☀" : "☾";
+
+        themeLabel.textContent = isNight
+            ? "Day mode"
+            : "Night mode";
+
+        themeToggle.setAttribute(
+            "aria-pressed",
+            String(isNight)
+        );
+
+        themeToggle.setAttribute(
+            "aria-label",
+            isNight
+                ? "Enable day mode"
+                : "Enable night mode"
+        );
+
+    }
+
+    // Restore the visitor's saved preference
+
+    let savedTheme = null;
+
+    try {
+        savedTheme = localStorage.getItem("portfolio-theme");
+    } catch (error) {
+        // Theme switching still works without local storage.
+    }
+
+    applyTheme(savedTheme === "night");
+
+    // Switch themes when the button is clicked
+
+    themeToggle.addEventListener("click", function () {
+
+        const isNight = !document.body.classList.contains(
+            "night-mode"
+        );
+
+        applyTheme(isNight);
+
+        try {
+            localStorage.setItem(
+                "portfolio-theme",
+                isNight ? "night" : "day"
+            );
+        } catch (error) {
+            // Continue without saving the preference.
+        }
+
+    });
+
+})();
