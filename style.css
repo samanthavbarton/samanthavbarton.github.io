@@ -4181,3 +4181,12 @@ body:not(.night-mode) .ai-transparency {
     padding-top: 60px;
     padding-bottom: 60px;
 }
+
+/* Keep the long project list visible on small screens and touch devices. */
+@media (max-width: 768px), (pointer: coarse) {
+    #research.reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
