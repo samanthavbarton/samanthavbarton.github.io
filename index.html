@@ -196,7 +196,7 @@
       <a class="entry" href="#reply-simulator">
         <span class="cover" aria-hidden="true"><svg viewBox="0 0 640 360" aria-hidden="true" focusable="false"><use href="#art-reply-simulator"/></svg></span>
         <span class="number">02</span><span class="work-name">Reply-Incentive Simulator</span>
-        <span class="discipline">Interactive prototype</span><span aria-hidden="true" class="go"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.13em" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M6 19H19V6"/></svg></span>
+        <span class="discipline">Prototype &amp; computational research</span><span aria-hidden="true" class="go"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.13em" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M6 19H19V6"/></svg></span>
       </a>
       <a class="entry" href="#formula-racing">
         <span class="cover" aria-hidden="true"><svg viewBox="0 0 640 360" aria-hidden="true" focusable="false"><use href="#art-formula-racing"/></svg></span>
@@ -302,11 +302,9 @@
   <div class="item" id="reply-simulator">
     <h3>Reply-Incentive Simulator
       <span class="project-art" aria-hidden="true"><svg viewBox="0 0 640 360" aria-hidden="true" focusable="false"><use href="#art-reply-simulator"/></svg></span></h3>
-    <p class="item-meta">Interactive research prototype · Working prototype</p>
+    <p class="item-meta">Interactive prototype &amp; ongoing computational research</p>
     <p>
-      An interactive experiment exploring how different platform ranking
-      objectives influence which contributions receive prominence in an
-      online discussion.
+      An interactive prototype and ongoing agent-based research project exploring how platform ranking objectives shape the visibility of contributions and contributors in online discussions.
     </p>
 
     <div id="simulator">
@@ -419,6 +417,88 @@
         desirable forms of engagement.
       </p>
     </div>
+
+    <section id="reply-computational-research" aria-labelledby="reply-research-title" style="grid-column:1/-1; margin-top:2rem; border-top:1px solid var(--line); padding-top:1rem; min-width:0;">
+      <p class="item-meta">Independent computational research · In progress · December 2026</p>
+      <h4 id="reply-research-title">Ongoing Computational Research</h4>
+      <p style="max-width:68ch;">
+        I have since extended this interactive prototype into a Python-based agent simulation to explore how ranking systems shape whose contributions are seen over time. I'm particularly interested in whether giving everyone an opportunity to be seen also leads to a more equal distribution of visibility.
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:1rem; margin:1.5rem 0;">
+        <div class="mapper-stat" style="display:block;">
+          <span class="mapper-stat-number">240</span>
+          <span class="mapper-stat-label" style="text-align:left;">Simulation runs</span>
+        </div>
+        <div class="mapper-stat" style="display:block;">
+          <span class="mapper-stat-number">30</span>
+          <span class="mapper-stat-label" style="text-align:left;">Random seeds</span>
+        </div>
+        <div class="mapper-stat" style="display:block;">
+          <span class="mapper-stat-number">4,800</span>
+          <span class="mapper-stat-label" style="text-align:left;">Round-level records</span>
+        </div>
+        <div class="mapper-stat" style="display:block;">
+          <span class="mapper-stat-number">149</span>
+          <span class="mapper-stat-label" style="text-align:left;">Passing automated tests</span>
+        </div>
+      </div>
+
+      <h5 style="margin-top:1.4rem; margin-bottom:.4rem;">Experimental design</h5>
+      <p style="max-width:68ch;">
+        Each simulation involves 20 synthetic agents interacting over 20 rounds, with up to five comments displayed to each agent per round. I compared four ranking objectives (chronological, engagement, attention &amp; constructiveness) under two tie-breaking mechanisms: deterministic comment ID ordering and randomized tie-breaking. Matching seeds and separate random-number streams for ranking and behavior help isolate the intervention. The model records impressions, attention, participation and visibility inequality. The experiment also generated 4,800 author-level records. These records and the round-level records are repeated measurements within simulation runs.
+      </p>
+
+      <h5 style="margin-top:1.4rem; margin-bottom:.4rem;">Preliminary findings</h5>
+      <p style="max-width:68ch;">
+        An initial pilot revealed that engagement and attention ranking could repeatedly surface the same six comments, even though the agents had no explicit preference for popular content. A follow-up experiment tested whether randomizing ties could broaden exposure.
+      </p>
+
+      <div style="overflow-x:auto; margin:1.25rem 0;">
+        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:.95rem; font-variant-numeric:tabular-nums;">
+          <caption style="caption-side:top; text-align:left; margin-bottom:.6rem; color:var(--muted);">Mean final-round outcomes across 30 matched seeds. Original &rarr; randomized tie-breaking.</caption>
+          <thead>
+            <tr style="border-bottom:1px solid var(--line);">
+              <th scope="col" style="padding:.55rem .4rem .55rem 0;">Ranking objective</th>
+              <th scope="col" style="padding:.55rem .4rem;">Unseen authors</th>
+              <th scope="col" style="padding:.55rem 0 .55rem .4rem;">Author visibility Gini</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--line);">
+              <th scope="row" style="font-weight:500; padding:.65rem .4rem .65rem 0; overflow-wrap:anywhere;">Chronological</th>
+              <td style="padding:.65rem .4rem;">51.8% &rarr; 0%</td>
+              <td style="padding:.65rem 0 .65rem .4rem;">0.792 &rarr; 0.338</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--line);">
+              <th scope="row" style="font-weight:500; padding:.65rem .4rem .65rem 0; overflow-wrap:anywhere;">Engagement</th>
+              <td style="padding:.65rem .4rem;">70% &rarr; 0%</td>
+              <td style="padding:.65rem 0 .65rem .4rem;">0.740 &rarr; 0.703</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--line);">
+              <th scope="row" style="font-weight:500; padding:.65rem .4rem .65rem 0; overflow-wrap:anywhere;">Attention</th>
+              <td style="padding:.65rem .4rem;">70% &rarr; 0%</td>
+              <td style="padding:.65rem 0 .65rem .4rem;">0.735 &rarr; 0.708</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--line);">
+              <th scope="row" style="font-weight:500; padding:.65rem .4rem .65rem 0; overflow-wrap:anywhere;">Constructiveness</th>
+              <td style="padding:.65rem .4rem;">31.2% &rarr; 31.2%</td>
+              <td style="padding:.65rem 0 .65rem .4rem;">0.661 &rarr; 0.661</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="item-meta" style="margin-bottom:1rem;">Unseen authors received no impressions during the simulation. A lower Gini coefficient indicates a more equal distribution of impressions among authors. Values are approximate, based on preliminary experiment output.</p>
+
+      <p style="max-width:68ch;">
+        Randomized tie-breaking eliminated complete author invisibility in the chronological, engagement and attention conditions across all 30 tested seeds. However, visibility remained highly concentrated under engagement and attention ranking. This suggests that, within the model, being seen at least once and receiving an equitable share of visibility are distinct outcomes. Constructiveness ranking was unchanged, likely because its continuous scores rarely tie.
+      </p>
+
+      <h5 style="margin-top:1.4rem; margin-bottom:.4rem;">Limitations &amp; next steps</h5>
+      <p style="max-width:68ch;">
+        The agents and their behavioral rules are synthetic, and the model is not calibrated to a real platform or human behavior. Randomized ties also introduce variation between individual feeds, so the intervention does more than remove comment ID preference. The 30-seed experiment is exploratory. Next, I plan to analyze author-level and longitudinal results, test exploration and time-decay mechanisms, and introduce content-responsive and adaptive behavior.
+      </p>
+    </section>
   </div>
 
 <div class="item" id="formula-racing">
